@@ -346,7 +346,7 @@ function vistaProyectos() {
       const ev = estadoVista(p), c = cifras(p);
       const fechas = p.fechaInicio ? 'Inició ' + h(p.fechaInicio) : 'Sin iniciar';
       return '<a class="tarjeta proyecto" href="#/proyecto/' + encodeURIComponent(p.idProyecto) + '">' +
-        '<div class="proyecto-cab"><div><div class="proyecto-nombre">' + h(p.nombre) + '</div><div class="tenue">' + h(p.cliente) + '</div></div><span class="flecha">›</span></div>' +
+        '<div class="proyecto-cab"><div><div class="proyecto-nombre">' + h(p.nombre) + '</div><div class="tenue">' + h(p.cliente) + '</div>' + (p.objeto ? '<div class="proyecto-objeto">' + h(p.objeto) + '</div>' : '') + '</div><span class="flecha">›</span></div>' +
         '<div class="proyecto-linea">' + chipEstado(ev.estado, ev.porEnviar) + '<span class="tenue">' + fechas + (esAdmin() && p.tecnico ? ' · ' + h(p.tecnico) : '') + '</span></div>' +
         barraPresupuesto(c) + '</a>';
     }).join('');
@@ -400,7 +400,7 @@ function vistaProyecto(id) {
   }
 
   return barraSuperior(p.nombre, '#/proyectos') + '<main class="con-flotante">' +
-    '<div class="tarjeta"><div class="tenue">' + h(p.cliente) + ' · ' + h(p.idProyecto) + '</div>' +
+    '<div class="tarjeta"><div class="tenue">' + h(p.cliente) + ' · ' + h(p.idProyecto) + '</div>' + (p.objeto ? '<div class="objeto-oferta"><b>Actividad:</b> ' + h(p.objeto) + '</div>' : '') +
     '<div class="proyecto-linea">' + chipEstado(ev.estado, ev.porEnviar) + '<span class="tenue">' + (p.fechaInicio ? 'Inició ' + h(p.fechaInicio) : 'Sin iniciar') + '</span></div>' +
     (p.notas ? '<div class="nota">📝 ' + h(p.notas) + '</div>' : '') + terminado +
     (botones ? '<div class="acciones">' + botones + '</div>' : '') +
