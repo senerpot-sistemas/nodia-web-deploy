@@ -6,5 +6,5 @@ const CONFIG = {
   campoUrl: 'https://script.google.com/macros/s/AKfycbwptSjMvqM-_VylWPoZ1EbvydmUFhUFPN-ggCL3hOySuBvhVdCGM0xhSvacctmBfEwq/exec',
   campoKey: 'CAMPO-1bcd18ca9e571b6809a35833',
   informesUrl: 'https://script.google.com/macros/s/AKfycbyrq3sbXgNzWG6om3sWYwniKRW90dIlehgPrzyMdgwIbXeVw9SVipiFTwQNB2taG56CKQ/exec?app=informes',
-  version: '1.2.0'
+  version: '1.3.0'
 };

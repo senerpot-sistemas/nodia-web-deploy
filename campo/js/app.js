@@ -41,6 +41,8 @@ let claveReciente = ''; // la clave temporal recién escrita: solo en memoria, p
 const conAprobacion = () => !!E.parametros.requiereAprobacion;
 
 const esAdmin = () => !!Sesion.datos && Sesion.datos.rol === 'ADMINISTRADOR';
+// NODIA Informes es solo para Administración e Ingeniería (decisión de Gerson, 2026-12-04); el servidor lo exige igual.
+const puedeInformes = () => !!Sesion.datos && (Sesion.datos.rol === 'ADMINISTRADOR' || Sesion.datos.rol === 'INGENIERIA');
 const categoria = (codigo) => E.categorias.find((c) => c.codigo === codigo) || { codigo, nombre: codigo, icono: '📦', pidePersona: false, activo: true };
 const proyecto = (id) => E.proyectos.find((p) => p.idProyecto === id) || E.adminProyectos.find((p) => p.idProyecto === id);
 const claveCopia = () => 'copia_' + Sesion.datos.usuario;
@@ -211,7 +213,7 @@ function barraInferior(activa) {
   // (una visita, una cotización, una prueba) que la persona crea sin que exista un proyecto en NODIA.
   const fotos = enAppNativa() ? '<button type="button" data-accion="fotos-todas"><span class="nav-icono">📷</span><span>Fotos</span></button>' : '';
   // «Informes» lleva a NODIA Informes (app aparte, misma cuenta): dentro de la app Android se abre ahí mismo; en el navegador, en otra pestaña.
-  const informes = CONFIG.informesUrl ? '<button type="button" data-accion="informes"><span class="nav-icono">📝</span><span>Informes</span></button>' : '';
+  const informes = CONFIG.informesUrl && puedeInformes() ? '<button type="button" data-accion="informes"><span class="nav-icono">📝</span><span>Informes</span></button>' : '';
   return '<nav class="nav' + (esAdmin() && CONFIG.informesUrl ? ' nav-ancha' : '') + '">' + item('proyectos', '📋', 'Proyectos') + fotos + item('pendientes', '⏫', 'Por enviar', n ? '<b class="globo">' + n + '</b>' : '') + informes +
     (esAdmin() ? item('admin', '🛠️', 'Administrar') : '') + item('cuenta', '👤', 'Cuenta') + '</nav>';
 }
@@ -927,10 +929,18 @@ document.addEventListener('click', async (ev) => {
       break;
     }
     case 'fotos-todas': if (enAppNativa()) window.NodiaNativo.abrirTodas(); break;
-    case 'informes':
-      if (enAppNativa() && typeof window.NodiaNativo.abrirInformes === 'function') window.NodiaNativo.abrirInformes();
-      else window.open(CONFIG.informesUrl, '_blank', 'noopener');
+    case 'informes': {
+      // Entra a Informes sin pedir la clave: el servidor da un código de un solo uso (90 s) y Informes lo cambia por su sesión.
+      // Si no hay red o falla, se abre igual y Informes pide el ingreso normal.
+      const nativo = enAppNativa() && typeof window.NodiaNativo.abrirInformes === 'function';
+      const w = nativo ? null : window.open('about:blank', '_blank');
+      let ticket = '';
+      try { const r = await API.nodia('campoEnlaceInforme', {}); if (r && /^[0-9a-f]{64}$/.test(r.ticket || '')) ticket = r.ticket; } catch (e) { /* ingreso normal */ }
+      if (nativo) { try { window.NodiaNativo.abrirInformes(ticket); } catch (e) { window.NodiaNativo.abrirInformes(); } }
+      else if (w) { try { w.opener = null; } catch (e) { /* sin acceso */ } w.location.href = CONFIG.informesUrl + (ticket ? '&t=' + ticket : ''); }
+      else aviso('El navegador bloqueó la ventana de Informes. Permita las ventanas emergentes.', 'alerta');
       break;
+    }
     case 'salir-directo': claveReciente = ''; try { await API.nodia('logout', {}); } catch (e) { /* se cierra igual en el teléfono */ } cerrarSesionLocal(); break;
     case 'ajuste-aprobacion': {
       const exigir = !conAprobacion();
