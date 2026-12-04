@@ -210,7 +210,9 @@ function barraInferior(activa) {
   // Dentro de la app Android, «Fotos» abre todas las carpetas del teléfono: las de los proyectos y las sueltas
   // (una visita, una cotización, una prueba) que la persona crea sin que exista un proyecto en NODIA.
   const fotos = enAppNativa() ? '<button type="button" data-accion="fotos-todas"><span class="nav-icono">📷</span><span>Fotos</span></button>' : '';
-  return '<nav class="nav">' + item('proyectos', '📋', 'Proyectos') + fotos + item('pendientes', '⏫', 'Por enviar', n ? '<b class="globo">' + n + '</b>' : '') +
+  // «Informes» lleva a NODIA Informes (app aparte, misma cuenta): dentro de la app Android se abre ahí mismo; en el navegador, en otra pestaña.
+  const informes = CONFIG.informesUrl ? '<button type="button" data-accion="informes"><span class="nav-icono">📝</span><span>Informes</span></button>' : '';
+  return '<nav class="nav' + (esAdmin() && CONFIG.informesUrl ? ' nav-ancha' : '') + '">' + item('proyectos', '📋', 'Proyectos') + fotos + item('pendientes', '⏫', 'Por enviar', n ? '<b class="globo">' + n + '</b>' : '') + informes +
     (esAdmin() ? item('admin', '🛠️', 'Administrar') : '') + item('cuenta', '👤', 'Cuenta') + '</nav>';
 }
 function chipEstado(estado, porEnviar) {
@@ -925,6 +927,10 @@ document.addEventListener('click', async (ev) => {
       break;
     }
     case 'fotos-todas': if (enAppNativa()) window.NodiaNativo.abrirTodas(); break;
+    case 'informes':
+      if (enAppNativa() && typeof window.NodiaNativo.abrirInformes === 'function') window.NodiaNativo.abrirInformes();
+      else window.open(CONFIG.informesUrl, '_blank', 'noopener');
+      break;
     case 'salir-directo': claveReciente = ''; try { await API.nodia('logout', {}); } catch (e) { /* se cierra igual en el teléfono */ } cerrarSesionLocal(); break;
     case 'ajuste-aprobacion': {
       const exigir = !conAprobacion();
