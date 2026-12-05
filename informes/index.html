@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>NODIA Informes</title>
+<meta name="robots" content="noindex, nofollow">
+<style>:root{--azul:#0B3D62;--tec:#0077B6;--verde:#6DBE45;--fondo:#F3F6F9;--borde:#D8E1EA;--texto:#1F2937;--suave:#5B6675;--rojo:#B91C1C;--ambar:#B45309}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Source Sans 3','Segoe UI',Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);font-size:16px;line-height:1.4;padding-bottom:76px}
+header{background:var(--azul);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:7px 12px;font-size:14px}
+.aviso{background:#FEF3C7;color:#7C4A03;font-size:12.5px;text-align:center;padding:5px 10px}
+main{max-width:720px;margin:0 auto;padding:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:6}
+nav button{flex:1;background:none;border:0;padding:10px 2px 12px;font-size:12.5px;color:var(--suave)}
+nav button b{display:block;font-size:20px;line-height:1.2}
+nav button.on{color:var(--azul);font-weight:700;box-shadow:inset 0 3px 0 var(--verde)}
+.card{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:14px;margin-bottom:10px}
+.card.click{cursor:pointer}
+.card h3{font-size:16px;color:var(--azul);margin-bottom:2px}
+.sub{color:var(--suave);font-size:13.5px}
+label{display:block;font-size:13px;font-weight:700;color:var(--azul);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 10px;border:1px solid #B8C5D3;border-radius:9px;font:inherit;background:#fff;color:var(--texto)}
+textarea{min-height:90px;resize:vertical}
+input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin-right:8px}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fila3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.btn{display:block;width:100%;background:var(--azul);color:#fff;border:0;border-radius:10px;padding:13px;font:inherit;font-weight:700;margin-top:12px;cursor:pointer}
+.btn.verde{background:#3E8E2F}.btn.tec{background:var(--tec)}.btn.rojo{background:var(--rojo)}
+.btn.sec{background:#fff;color:var(--azul);border:1.5px solid var(--azul)}
+.btn:disabled{opacity:.55}
+.mini{background:#fff;border:1px solid var(--borde);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--azul);cursor:pointer}
+.botones{display:flex;gap:8px;flex-wrap:wrap}.botones>.btn{flex:1;min-width:140px}
+.chip{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700;background:#E5EDF5;color:var(--azul)}
+.chip.ok{background:#DCFCE7;color:#166534}.chip.obs{background:#FEF3C7;color:var(--ambar)}.chip.mal{background:#FEE2E2;color:var(--rojo)}
+.grupo{border:1px solid var(--borde);border-radius:10px;padding:10px;margin-top:10px;background:#FAFCFE}
+.grupo>strong{color:var(--azul);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th{background:var(--azul);color:#fff;text-align:left;padding:6px}td{padding:6px;border-bottom:1px solid var(--borde)}
+.tabla-scroll{overflow-x:auto}
+.error{background:#FEE2E2;color:var(--rojo);border-radius:9px;padding:10px;margin-top:10px;font-size:14px}
+.nota{background:#E8F4FB;color:#084C75;border-radius:9px;padding:10px;margin-top:10px;font-size:13.5px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;max-width:92%;display:none}
+#toast.mal{background:var(--rojo)}
+#cargando{position:fixed;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--verde),var(--tec),var(--verde));background-size:200% 100%;animation:c 1s linear infinite;z-index:30;display:none}
+@keyframes c{to{background-position:-200% 0}}
+.login{max-width:380px;margin:40px auto}.login .marca{text-align:center;color:var(--azul);font-weight:800;font-size:30px;letter-spacing:1px}.login .marca span{color:var(--verde)}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.foto{border:1px solid var(--borde);border-radius:9px;overflow:hidden;background:#fff}
+.foto img{width:100%;height:120px;object-fit:cover;display:block}.foto .ph{height:120px;display:flex;align-items:center;justify-content:center;color:var(--suave);font-size:13px}
+.foto input{border:0;border-top:1px solid var(--borde);border-radius:0;font-size:13px;padding:7px}
+.catalogo{max-height:300px;overflow:auto;margin-top:8px;border-top:1px solid var(--borde)}.item{display:flex;align-items:flex-start;font-weight:400;color:var(--texto);font-size:14px;padding:6px 0;border-bottom:1px solid var(--borde);margin:0}.item[hidden]{display:none}.item input{flex:none}.item small{display:block;color:var(--suave)}
+.med{border-top:1px solid var(--borde);padding:8px 0}.med .fila{margin:6px 0}
+.pieza-top{display:flex;align-items:center;gap:6px}.pieza-top strong{flex:1;color:var(--azul)}
+/* Computador (pantalla ancha): menú lateral, contenido más ancho y fotos en 4 columnas. El celular no cambia. */
+@media (min-width:1024px){
+body{padding-bottom:0}body:has(nav button){padding-left:210px}
+nav{top:0;bottom:0;right:auto;width:210px;flex-direction:column;border-top:0;border-right:1px solid var(--borde);padding-top:16px}
+nav button{flex:none;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 20px;font-size:15px}
+nav button b{display:inline-block;font-size:20px;width:26px;text-align:center}
+nav button.on{box-shadow:inset 4px 0 0 var(--verde);background:#F3F8FC}
+nav button:hover{background:#F3F8FC}
+main{max-width:1000px;padding:22px 32px}
+.fotos{grid-template-columns:repeat(4,1fr)}.foto img,.foto .ph{height:140px}
+.btn{max-width:440px}.botones>.btn{max-width:none}
+textarea{min-height:120px}
+.catalogo{max-height:440px}
+table{font-size:14px}
+#toast{bottom:24px;left:calc(50% + 105px)}
+.login{margin-top:80px}
+}
+</style>
+</head>
+<body>
+<div id="cargando"></div>
+<div id="app"></div>
+<div id="toast"></div>
+<script src="config.js"></script>
+<script>// NODIA Informes — pantalla (móvil primero). Sin dependencias. El servidor es la fuente de verdad de cálculos y permisos.
+'use strict';
+const S = { token: '', yo: null, vista: 'equipos', equipos: [], proyectos: [], plantillas: [], pruebas: [], catalogo: null, volverInforme: '', ocupado: 0 };
+const $ = id => document.getElementById(id);
+const h = v => String(v === null || v === undefined ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const guardar = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } };
+const leer = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const hoy = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const uid = () => 'PR-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
+const TIPOS = { ttr: 'Relación de transformación', devanados: 'Resistencia de devanados', aislamiento: 'Resistencia de aislamiento', aceite: 'Aceite dieléctrico' };
+const FASES_TTR = ['Fase A', 'Fase B', 'Fase C'], FASES_AT = ['H1-H2', 'H2-H3', 'H3-H1'], FASES_BT = ['X1-X2', 'X2-X3', 'X3-X1'], COMB = ['AT-BT', 'AT-Tierra', 'BT-Tierra'];
+const GASES = [['h2', 'Hidrógeno (H₂)'], ['o2', 'Oxígeno (O₂)'], ['n2', 'Nitrógeno (N₂)'], ['ch4', 'Metano (CH₄)'], ['co', 'Monóxido (CO)'], ['co2', 'Dióxido (CO₂)'], ['c2h2', 'Acetileno (C₂H₂)'], ['c2h4', 'Etileno (C₂H₄)'], ['c2h6', 'Etano (C₂H₆)']];
+const AROCLORES = ['1016', '1221', '1232', '1242', '1248', '1254', '1260'];
+const PIEZAS = { texto: 'Texto', lista: 'Lista', ficha: 'Datos (rótulo y valor)', tabla: 'Tabla', hallazgos: 'Hallazgos', fotos: 'Fotografías', protocolos: 'Resultados de pruebas', resultados: 'Resultados por equipo', conclusiones: 'Conclusiones', anexos: 'Anexos (automático)', salto: 'Salto de página' };
+const ESTADOS_EQUIPO = ['', 'BUENO', 'CON OBSERVACIONES', 'CRÍTICO'];
+const GRUPOS = { HALLAZGO: 'Hallazgos', ACTIVIDAD: 'Actividades (alcance)', HERRAMIENTA: 'Equipos y herramientas', CONCLUSION: 'Conclusiones', CLASE: 'Clases de equipo', PUNTO: 'Puntos de aislamiento', PLACA: 'Datos de placa', MEDICION: 'Otras mediciones' };
+const CON_TODAS_LAS_PRUEBAS = ['Transformador', 'Transformador de medida (TC / TP)', 'Otro'];
+
+// ───────── comunicación ─────────
+const SOLO_LECTURA = ['infYo', 'infProyectos', 'infEquipos', 'infPruebas', 'infPrueba', 'infCalcular', 'infPlantillas', 'infCatalogo', 'infInformes', 'infInforme', 'infFotoVer', 'infBandeja', 'infDocumentos', 'infDocumentoDescargar', 'infVistaPrevia'];
+function llamar(action, params) {
+  return new Promise((ok, mal) => {
+    S.ocupado++; $('cargando').style.display = 'block';
+    const fin = () => { if (--S.ocupado <= 0) { S.ocupado = 0; $('cargando').style.display = 'none'; } };
+    const recibir = r => {
+      fin();
+      if (r && r.ok) return ok(r.data);
+      if (r && r.codigo === 401 && action !== 'infLogin' && !S.sondeo) { cerrarSesion(); toast('La sesión venció. Ingrese de nuevo.', true); }
+      else if (r && r.codigo === 403 && /propia contraseña/.test(r.error || '')) vistaClave();
+      mal(new Error((r && r.error) || 'Sin respuesta del servidor.'));
+    };
+    // Las consultas se repiten solas (Google falla a veces al entregar la respuesta). Lo que guarda o emite NO se repite: pudo haberse hecho.
+    let intento = 0;
+    const falla = () => {
+      if (SOLO_LECTURA.includes(action) && intento < 3) return setTimeout(enviar, 1500 * intento);
+      fin(); mal(new Error(SOLO_LECTURA.includes(action) ? 'No hay conexión con el servidor. Lo escrito se conserva; intente de nuevo.' : 'No se confirmó el resultado. Revise si quedó guardado antes de repetir. Lo escrito se conserva.'));
+    };
+    const enviar = () => {
+      intento++;
+      if (window.google && google.script && google.script.run) google.script.run.withSuccessHandler(recibir).withFailureHandler(falla).infApi(action, params || {}, S.token);
+      else if (window.CONFIG) fetch(CONFIG.url, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, params: params || {}, key: CONFIG.key, token: S.token }) }).then(r => r.json()).then(recibir, falla);
+      else { fin(); mal(new Error('Falta la configuración de la dirección del servidor.')); }
+    };
+    enviar();
+  });
+}
+let tToast;
+function toast(m, mal) { const t = $('toast'); t.textContent = m; t.className = mal ? 'mal' : ''; t.style.display = 'block'; clearTimeout(tToast); tToast = setTimeout(() => t.style.display = 'none', mal ? 6000 : 3000); }
+async function accion(boton, fn) {          // evita dobles envíos y muestra los errores
+  if (boton) { if (boton.disabled) return; boton.disabled = true; }
+  try { await fn(); } catch (e) { toast(e.message, true); const c = $('err'); if (c) { c.className = 'error'; c.textContent = e.message; c.scrollIntoView({ block: 'center' }); } }
+  finally { if (boton) boton.disabled = false; }
+}
+function pintar(titulo, html, atras) {
+  const conNav = !!S.yo;
+  $('app').innerHTML = (conNav ? '<header>' + (atras ? '<button id="atras">‹ Atrás</button>' : '') + '<h1>' + h(titulo) + '</h1>' + (atras ? '' : '<button id="salir">Salir</button>') + '</header>' +
+    (S.yo.muestra ? '<div class="aviso">Entorno de PRUEBA · datos ficticios · todos los PDF salen como MUESTRA</div>' : '') : '') + '<main>' + html + '</main>' +
+    (conNav ? '<nav>' + [['equipos', '⚡', 'Equipos'], ['pruebas', '🧪', 'Pruebas'], ['informes', '📝', 'Informes'], ['documentos', '📄', 'Documentos']].map(n => '<button data-v="' + n[0] + '" class="' + (S.vista === n[0] ? 'on' : '') + '"><b>' + n[1] + '</b>' + n[2] + '</button>').join('') + '</nav>' : '');
+  if (atras) $('atras').onclick = atras;
+  if ($('salir')) $('salir').onclick = async () => { if (S.token !== tokenCampo()) llamar('infSalir').catch(() => {}); cerrarSesion(); };   // si la sesión es la de Campo, no se cierra en el servidor (sacaría a Campo también)
+  document.querySelectorAll('nav button').forEach(b => b.onclick = () => ir(b.dataset.v));
+  window.scrollTo(0, 0);
+}
+function ir(v) { S.vista = v; S.volverInforme = ''; ({ equipos: vistaEquipos, pruebas: vistaPruebas, informes: vistaInformes, documentos: vistaDocumentos })[v](); }
+function chip(v) { const c = /RECHAZ|DEVUELTA|ANULAD|Contaminado|REGENERACI|MALO/i.test(v) ? 'mal' : /OBSERV|TERMOVAC|BORRADOR|MUESTRA/i.test(v) ? 'obs' : /APROB|CERTIFIC|EMITIDO|No contaminado/i.test(v) ? 'ok' : ''; return '<span class="chip ' + c + '">' + h(v) + '</span>'; }
+const campo = (id, rotulo, valor, extra) => '<div><label for="' + id + '">' + rotulo + '</label><input id="' + id + '" value="' + h(valor) + '" ' + (extra || '') + '></div>';
+const numero = (id, rotulo, valor) => campo(id, rotulo, valor, 'inputmode="decimal" autocomplete="off"');
+const val = id => ($(id) ? $(id).value.trim() : '');
+
+// ───────── ingreso ─────────
+function cerrarSesion() { S.token = ''; S.yo = null; guardar('inf_token', null); vistaIngreso(); }
+function vistaIngreso() {
+  pintar('', '<div class="login"><div class="marca">NODIA<span>.</span></div><p class="sub" style="text-align:center">Protocolos e informes</p><div class="card">' +
+    campo('u', 'Usuario', '', 'autocomplete="username" autocapitalize="none"') + campo('p', 'Contraseña', '', 'type="password" autocomplete="current-password"') + '<div id="err"></div><button class="btn" id="entrar">Ingresar</button></div></div>');
+  const entrar = () => accion($('entrar'), async () => {
+    const r = await llamar('infLogin', { usuario: val('u'), password: $('p').value });
+    if (!r.exito) throw new Error(r.mensaje);
+    S.token = r.token; guardar('inf_token', r.token);
+    if (r.debeCambiarClave) return vistaClave($('p').value);
+    await iniciar(r.yo);
+  });
+  $('entrar').onclick = entrar; $('p').onkeydown = e => { if (e.key === 'Enter') entrar(); };
+}
+function vistaClave(actual) {
+  S.yo = null;
+  pintar('', '<div class="login"><div class="marca">NODIA<span>.</span></div><div class="card"><h3>Cree su contraseña</h3><p class="sub">La que usó es temporal. Mínimo 8 caracteres, con letras y números.</p>' +
+    campo('ca', 'Contraseña temporal', actual || '', 'type="password"') + campo('c1', 'Contraseña nueva', '', 'type="password" autocomplete="new-password"') + campo('c2', 'Repetir contraseña nueva', '', 'type="password" autocomplete="new-password"') +
+    '<div id="err"></div><button class="btn" id="ok">Guardar y entrar</button><button class="btn sec" id="no">Salir</button></div></div>');
+  $('no').onclick = cerrarSesion;
+  $('ok').onclick = () => accion($('ok'), async () => { if ($('c1').value !== $('c2').value) throw new Error('Las contraseñas no coinciden.'); const r = await llamar('infCambiarClave', { claveActual: $('ca').value, claveNueva: $('c1').value }); if (!r.exito) throw new Error(r.mensaje); toast('Contraseña creada'); await iniciar(); });
+}
+async function iniciar(yo) {
+  S.yo = yo || await llamar('infYo');   // el ingreso ya trae los datos de la persona: se evita un viaje al servidor
+  S.vista = 'equipos'; vistaEquipos();
+  llamar('infProyectos').then(p => S.proyectos = p || []).catch(() => {});
+  catalogo(true).catch(() => {});
+}
+
+// ───────── catálogo de campo ─────────
+async function catalogo(forzar) { if (!S.catalogo || forzar) S.catalogo = await llamar('infCatalogo'); return S.catalogo; }
+const delGrupo = (g, clase) => (S.catalogo || []).filter(c => c.grupo === g && (clase === undefined || c.clase === clase));
+const clases = () => { const l = delGrupo('CLASE').map(c => c.texto); return l.length ? l : ['Transformador']; };
+const claseDe = e => e.clase || 'Transformador';
+async function alCatalogo(item) { const r = await llamar('infCatalogoGuardar', { item }); S.catalogo = (S.catalogo || []).filter(c => c.id !== r.id).concat(r); return r; }
+const opciones = (lista, elegido) => lista.map(o => '<option value="' + h(o[0]) + '"' + (o[0] === elegido ? ' selected' : '') + '>' + h(o[1]) + '</option>').join('');
+
+// ───────── equipos ─────────
+async function vistaEquipos() {
+  pintar('Equipos', '<p class="sub">Cargando…</p>');
+  try { S.equipos = await llamar('infEquipos'); } catch (e) { return toast(e.message, true); }
+  if (S.vista !== 'equipos') return;
+  pintar('Equipos', '<button class="btn verde" id="nuevo" style="margin:0 0 12px">+ Nuevo equipo</button>' + (S.equipos.length ? '<input id="buscar" placeholder="Buscar por cliente, equipo o serie" style="margin-bottom:10px"><div id="lista"></div>' : '<div class="card sub">Aún no hay equipos. Cree el primero para registrar pruebas.</div>'));
+  $('nuevo').onclick = () => vistaEquipoForm({});
+  const lista = () => { const q = val('buscar').toLowerCase(); $('lista').innerHTML = S.equipos.filter(e => (e.cliente + e.tag + e.serie + e.sitio).toLowerCase().includes(q)).map(e => '<div class="card click" data-id="' + e.id + '"><h3>' + h(e.tag) + '</h3><div class="sub">' + h(e.cliente) + (e.sitio ? ' · ' + h(e.sitio) : '') + '</div><div class="sub">' + h([claseDe(e) === 'Transformador' ? '' : e.clase, e.potenciaKVA ? e.potenciaKVA + ' kVA' : '', e.grupo, e.serie].filter(Boolean).join(' · ')) + '</div></div>').join('') || '<div class="card sub">Sin coincidencias.</div>';
+    document.querySelectorAll('#lista [data-id]').forEach(c => c.onclick = () => vistaEquipo(c.dataset.id)); };
+  if ($('buscar')) { $('buscar').oninput = lista; lista(); }
+}
+async function vistaEquipoForm(e, despues) {
+  try { await catalogo(); } catch (x) { return toast(x.message, true); }
+  const clase = claseDe(e), trafo = clase === 'Transformador';
+  let taps = (e.taps || []).slice(), placa = (e.placa || []).map(f => f.slice());
+  if (!trafo && !placa.length) placa = delGrupo('PLACA', clase).map(z => [z.texto, '']);
+  const lasClases = clases().includes(clase) ? clases() : clases().concat(clase);
+  const mats = ['', 'Cobre', 'Aluminio'];
+  const sel = (id, rot, ops, v) => '<div><label>' + rot + '</label><select id="' + id + '">' + ops.map(o => '<option value="' + h(o) + '"' + (String(v || '') === o ? ' selected' : '') + '>' + h(o || '—') + '</option>').join('') + '</select></div>';
+  const deTrafo = '<div class="fila">' + campo('marca', 'Marca', e.marca) + campo('serie', 'Serie', e.serie) + numero('kva', 'Potencia (kVA)', e.potenciaKVA) + numero('anio', 'Año', e.anio) + numero('vat', 'Tensión AT (V)', e.tensionAT) + numero('vbt', 'Tensión BT (V)', e.tensionBT) + sel('grupo', 'Grupo de conexión', [''].concat(S.yo.grupos), e.grupo) + sel('refri', 'Refrigeración', ['', 'ONAN', 'ONAF', 'Seco', 'Otro'], e.refrigeracion) + sel('mat', 'Material AT', mats, e.materialAT) + sel('mbt', 'Material BT', mats, e.materialBT) + '</div><details class="grupo"' + (e.tipoEquipo || e.fases || e.bil || e.claseAislamiento || e.pesoKg || e.volumenAceiteL || e.norma ? ' open' : '') + '><summary><strong>Más datos de placa</strong></summary><div class="fila">' + campo('tipoeq', 'Tipo (convencional, seco…)', e.tipoEquipo) + campo('fases', 'Fases', e.fases) + campo('bil', 'BIL AT', e.bil) + campo('clase', 'Clase de aislamiento', e.claseAislamiento) + numero('peso', 'Peso total (kg)', e.pesoKg) + numero('vol', 'Volumen de aceite (L)', e.volumenAceiteL) + '</div>' + campo('norma', 'Norma de referencia', e.norma) + '</details>';
+  pintar(e.id ? 'Editar equipo' : 'Nuevo equipo', '<div class="card">' +
+    (S.proyectos.length ? '<label>Proyecto de NODIA (opcional)</label><select id="proy"><option value="">— Sin proyecto —</option>' + S.proyectos.map(p => '<option value="' + h(p.idProyecto) + '"' + (e.idProyecto === p.idProyecto ? ' selected' : '') + '>' + h(p.idProyecto + ' · ' + p.cliente) + '</option>').join('') + '</select>' : '') +
+    '<label>Clase de equipo *</label><select id="clase_eq">' + opciones(lasClases.map(z => [z, z]), clase) + '<option value="__otra">＋ Agregar otra clase…</option></select>' +
+    campo('cliente', 'Cliente *', e.cliente) + campo('sitio', 'Sitio / ubicación', e.sitio) + campo('tag', 'Identificación del equipo *', e.tag, 'placeholder="Ej: ' + (trafo ? 'Transformador principal TR-01' : h(clase) + ' 1') + '"') +
+    (trafo ? deTrafo : '<div class="fila">' + campo('marca', 'Marca', e.marca) + campo('serie', 'Serie', e.serie) + numero('anio', 'Año', e.anio) + '</div>') + '</div>' +
+    '<div class="card"><h3>' + (trafo ? 'Otros datos de placa' : 'Datos de placa') + '</h3><p class="sub">En el informe solo salen los que tengan valor.</p><div id="placa"></div><button class="mini" id="mas_placa" style="margin-top:8px">+ Dato</button></div>' +
+    (trafo ? '<div class="card"><h3>Posiciones del cambiador (TAP)</h3><div class="fila3">' + numero('npos', 'Posiciones', taps.length || 5) + numero('nom', 'Posición nominal', 3) + numero('paso', 'Paso (%)', '2,5') + '</div><button class="mini" id="gen" style="margin-top:8px">Calcular posiciones desde la tensión AT</button><div id="taps"></div><button class="mini" id="mas" style="margin-top:8px">+ Posición</button></div>' : '') +
+    '<div id="err"></div><button class="btn verde" id="ok">Guardar equipo</button>' + (e.id && S.yo.permisos.aprobacion && !despues ? '<button class="btn sec" id="del">Eliminar equipo</button>' : ''), () => despues ? despues() : e.id ? vistaEquipo(e.id) : vistaEquipos());
+  const leerTaps = () => Array.from(document.querySelectorAll('[data-tap]')).map(f => ({ position: f.querySelector('.tp').value, voltage: f.querySelector('.tv').value }));
+  const leerPlaca = () => Array.from(document.querySelectorAll('[data-placa]')).map(f => [f.querySelector('.pr').value.trim(), f.querySelector('.pv').value.trim()]);
+  const CAMPOS = { idProyecto: 'proy', cliente: 'cliente', sitio: 'sitio', tag: 'tag', marca: 'marca', serie: 'serie', potenciaKVA: 'kva', anio: 'anio', tensionAT: 'vat', tensionBT: 'vbt', grupo: 'grupo', refrigeracion: 'refri', materialAT: 'mat', materialBT: 'mbt', tipoEquipo: 'tipoeq', fases: 'fases', bil: 'bil', claseAislamiento: 'clase', pesoKg: 'peso', volumenAceiteL: 'vol', norma: 'norma' };
+  const leerForm = () => { const f = Object.assign({}, e, { clase, placa: leerPlaca(), taps: trafo ? leerTaps() : taps }); Object.keys(CAMPOS).forEach(k => { if ($(CAMPOS[k])) f[k] = val(CAMPOS[k]); }); return f; };
+  const pintarPlaca = () => { $('placa').innerHTML = placa.map((f, i) => '<div class="fila" data-placa="' + i + '" style="margin-top:6px"><input class="pr" value="' + h(f[0]) + '" placeholder="Dato" aria-label="Dato"><input class="pv" value="' + h(f[1]) + '" placeholder="Valor" aria-label="Valor"></div>').join('') || '<p class="sub" style="margin-top:8px">Sin datos adicionales.</p>'; };
+  pintarPlaca();
+  $('mas_placa').onclick = () => { placa = leerPlaca(); placa.push(['', '']); pintarPlaca(); };
+  $('clase_eq').onchange = () => accion(null, async () => {
+    let nueva = val('clase_eq');
+    if (nueva === '__otra') { const n = (prompt('Nombre de la nueva clase de equipo:') || '').trim(); if (!n) { $('clase_eq').value = clase; return; } nueva = (await alCatalogo({ grupo: 'CLASE', texto: n })).texto; }
+    const f = leerForm(); f.placa = f.placa.filter(z => z[1]); f.clase = nueva; vistaEquipoForm(f, despues);
+  });
+  if (trafo) {
+    const pintarTaps = () => { $('taps').innerHTML = taps.map((t, i) => '<div class="fila3" data-tap="' + i + '" style="margin-top:6px"><input class="tp" inputmode="numeric" value="' + h(t.position) + '" aria-label="Posición"><input class="tv" inputmode="decimal" value="' + h(t.voltage) + '" aria-label="Tensión"><button class="mini" data-q="' + i + '">Quitar</button></div>').join('') || '<p class="sub" style="margin-top:8px">Sin posiciones.</p>';
+      document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { taps = leerTaps(); taps.splice(+b.dataset.q, 1); pintarTaps(); }); };
+    pintarTaps();
+    $('gen').onclick = () => { const v = parseFloat(val('vat').replace(',', '.')), np = parseInt(val('npos'), 10), nom = parseInt(val('nom'), 10), paso = parseFloat(val('paso').replace(',', '.')); if (!(v > 0 && np > 0 && np <= 33 && nom >= 1 && paso >= 0)) return toast('Escriba la tensión AT, posiciones, nominal y paso.', true); taps = []; for (let p = 1; p <= np; p++) taps.push({ position: p, voltage: Math.round(v * (1 + (nom - p) * paso / 100)) }); pintarTaps(); toast('Verifique las tensiones con la placa del equipo'); };
+    $('mas').onclick = () => { taps = leerTaps(); taps.push({ position: taps.length + 1, voltage: '' }); pintarTaps(); };
+  }
+  if ($('proy')) $('proy').onchange = () => { const p = S.proyectos.find(x => x.idProyecto === val('proy')); if (p && !val('cliente')) $('cliente').value = p.cliente; };
+  $('ok').onclick = () => accion($('ok'), async () => {
+    const f = leerForm();
+    if (!trafo) { ['potenciaKVA', 'tensionAT', 'tensionBT', 'grupo', 'refrigeracion', 'materialAT', 'materialBT', 'tipoEquipo', 'fases', 'bil', 'claseAislamiento', 'pesoKg', 'volumenAceiteL', 'norma'].forEach(k => f[k] = ''); f.taps = []; }
+    f.taps = (f.taps || []).filter(t => t.position !== '' || t.voltage !== '');
+    const r = await llamar('infEquipoGuardar', { equipo: f });
+    S.equipos = S.equipos.filter(x => x.id !== r.id).concat(r); toast('Equipo guardado'); if (despues) despues(r); else vistaEquipo(r.id);
+  });
+  if ($('del')) $('del').onclick = () => { if (confirm('¿Eliminar este equipo?')) accion($('del'), async () => { await llamar('infEquipoEliminar', { id: e.id }); toast('Equipo eliminado'); vistaEquipos(); }); };
+}
+async function vistaEquipo(id) {
+  const e = S.equipos.find(x => x.id === id); if (!e) return vistaEquipos();
+  const volver = () => S.volverInforme ? vistaInforme(S.volverInforme) : ir('equipos');
+  pintar(e.tag, '<p class="sub">Cargando pruebas…</p>', volver);
+  let pr; try { [pr] = await Promise.all([llamar('infPruebas', { idEquipo: id }), catalogo()]); } catch (x) { return toast(x.message, true); }
+  const pruebasPosibles = CON_TODAS_LAS_PRUEBAS.includes(claseDe(e)) ? Object.keys(TIPOS) : ['aislamiento'];
+  const cert = pr.filter(p => p.estado === 'CERTIFICADA');
+  pintar(e.tag, (S.volverInforme ? '<button class="btn sec" id="al_informe" style="margin:0 0 12px">‹ Volver al informe</button>' : '') + '<div class="card"><h3>' + h(e.cliente) + '</h3><div class="sub">' + h([claseDe(e), e.sitio, e.marca, e.serie].filter(Boolean).join(' · ')) + '</div><div class="sub">' + h([e.potenciaKVA ? e.potenciaKVA + ' kVA' : '', e.tensionAT ? e.tensionAT + ' / ' + e.tensionBT + ' V' : '', e.grupo].filter(Boolean).join(' · ')) + '</div><button class="mini" id="editar" style="margin-top:8px">Editar equipo</button></div>' +
+    '<div class="card"><h3>Registrar prueba</h3><div class="botones">' + pruebasPosibles.map(t => '<button class="btn sec" data-nueva="' + t + '">' + TIPOS[t] + '</button>').join('') + '</div>' + (pruebasPosibles.length === 1 ? '<p class="sub" style="margin-top:8px">Otras mediciones (puesta a tierra, contactos, temperatura…) se anotan en el informe, en Resultados por equipo.</p>' : '') + '</div>' +
+    '<div class="card"><h3>Pruebas del equipo</h3>' + (pr.length ? pr.map(p => '<div class="card click" data-pr="' + p.id + '"><b>' + TIPOS[p.tipo] + '</b> ' + chip(p.estado) + '<div class="sub">' + h(p.fechaPrueba) + ' · ' + h(p.ejecutor) + '</div><div>' + chip(p.veredicto) + '</div></div>').join('') : '<p class="sub">Sin pruebas todavía.</p>') + '</div>' +
+    (cert.length ? '<div class="card"><h3>Generar protocolo (PDF)</h3><p class="sub">Solo pruebas certificadas; una por tipo.</p>' + cert.map(p => '<label><input type="checkbox" data-cert="' + p.id + '" data-t="' + p.tipo + '">' + TIPOS[p.tipo] + ' · ' + h(p.fechaPrueba) + '</label>').join('') + '<div id="err"></div><div class="botones"><button class="btn tec" id="prev">Vista previa</button>' + (S.yo.permisos.aprobacion ? '<button class="btn verde" id="emitir">Generar protocolo</button>' : '') + '</div></div>' : ''), volver);
+  $('editar').onclick = () => vistaEquipoForm(e);
+  if ($('al_informe')) $('al_informe').onclick = volver;
+  document.querySelectorAll('[data-nueva]').forEach(b => b.onclick = () => vistaPruebaForm(e, b.dataset.nueva));
+  document.querySelectorAll('[data-pr]').forEach(c => c.onclick = () => vistaPrueba(c.dataset.pr, () => vistaEquipo(id)));
+  const pedido = () => { const m = Array.from(document.querySelectorAll('[data-cert]:checked')); if (!m.length) throw new Error('Marque las pruebas que van en el protocolo.'); const ace = m.filter(x => x.dataset.t === 'aceite').length; if (ace && ace !== m.length) throw new Error('El aceite va en un protocolo aparte.'); return { tipo: ace ? 'aceite' : 'electrico', pruebas: m.map(x => x.dataset.cert) }; };
+  if ($('prev')) $('prev').onclick = () => accion($('prev'), async () => mostrarPdf(await llamar('infVistaPrevia', pedido())));
+  if ($('emitir')) $('emitir').onclick = () => accion($('emitir'), async () => mostrarPdf(await llamar('infDocumentoGenerar', pedido())));
+}
+
+// ───────── pruebas ─────────
+function entrada(clave, rotulo, valores) { const v = clave.split('|').reduce((o, k) => (o || {})[k], valores); return '<div><label>' + h(rotulo) + '</label><input data-k="' + h(clave) + '" inputmode="decimal" autocomplete="off" value="' + h(v) + '"></div>'; }
+function leerLecturas() {
+  const o = {};
+  document.querySelectorAll('[data-k]').forEach(i => { const ks = i.dataset.k.split('|'); let c = o; ks.slice(0, -1).forEach(k => c = c[k] = c[k] || {}); c[ks[ks.length - 1]] = i.type === 'checkbox' ? i.checked : i.value.trim(); });
+  if (o.dev) { o.taps = Object.keys(o.dev).map(t => ({ tap: t, temp: o.dev[t].temp, fases: o.dev[t].fases })); delete o.dev; }
+  return o;
+}
+// Puntos sugeridos para la clase del equipo (catálogo) más los que ya tenga esta prueba.
+function puntosDe(e, L) { const base = delGrupo('PUNTO', claseDe(e)).map(z => z.texto), todos = (base.length ? base : claseDe(e) === 'Transformador' ? COMB : []).slice(); Object.keys(L.comb || {}).forEach(k => { if (!todos.includes(k)) todos.push(k); }); return todos; }
+function formularioLecturas(tipo, e, L) {
+  const taps = e.taps || [];
+  if (tipo === 'ttr') return taps.length ? taps.map(t => '<div class="grupo"><strong>TAP ' + t.position + ' · ' + t.voltage + ' V</strong><div class="fila3">' + FASES_TTR.map(f => entrada('taps|' + t.position + '|' + f, f, L)).join('') + '</div></div>').join('') + '<p class="sub" style="margin-top:8px">Llene solo los TAP medidos (las tres fases).</p>' : '<div class="error">El equipo no tiene posiciones de TAP. Edítelo primero.</div>';
+  if (tipo === 'devanados') {
+    const d = {}; (L.taps || []).forEach(t => d[t.tap] = t);
+    return (taps.length ? taps : [{ position: 1 }]).map(t => '<details class="grupo"' + (d[t.position] && Object.values(d[t.position].fases || {}).some(Boolean) ? ' open' : '') + '><summary><strong>AT · TAP ' + t.position + '</strong></summary>' + entrada('dev|' + t.position + '|temp', 'Temperatura del devanado (°C)', { dev: d }) + '<div class="fila3">' + FASES_AT.map(f => entrada('dev|' + t.position + '|fases|' + f, f + ' (Ω)', { dev: d })).join('') + '</div></details>').join('') +
+      '<div class="grupo"><strong>BT</strong>' + entrada('bt|temp', 'Temperatura del devanado (°C)', L) + '<div class="fila3">' + FASES_BT.map(f => entrada('bt|fases|' + f, f + ' (Ω)', L)).join('') + '</div></div>';
+  }
+  if (tipo === 'aislamiento') {
+    const simple = L.metodo === 'simple';
+    return '<label>Método</label><select data-k="metodo" id="metodo"><option value="completo">Completo (30 s, 60 s y 10 min)</option><option value="simple"' + (simple ? ' selected' : '') + '>Simple (un valor)</option></select>' +
+      puntosDe(e, L).map(c => '<div class="grupo"><strong>' + h(c) + '</strong>' + (simple ? '<div class="fila">' + entrada('comb|' + c + '|valor', 'Resistencia', L) + '<div><label>Unidad</label><select data-k="comb|' + h(c) + '|unidad">' + ['GΩ', 'MΩ', 'KΩ'].map(u => '<option' + (((L.comb || {})[c] || {}).unidad === u || (!((L.comb || {})[c] || {}).unidad && u === 'MΩ') ? ' selected' : '') + '>' + u + '</option>').join('') + '</select></div></div>' : '<div class="fila3">' + entrada('comb|' + c + '|r30', '30 s (MΩ)', L) + entrada('comb|' + c + '|r60', '60 s (MΩ)', L) + entrada('comb|' + c + '|r10', '10 min (MΩ)', L) + '</div>') + '</div>').join('') + '<p class="sub" style="margin-top:8px">Llene solo los puntos que midió.</p><button class="mini" id="mas_punto" style="margin-top:6px">+ Punto de medición</button>';
+  }
+  const marca = (k, t) => '<label><input type="checkbox" data-k="' + k + '" data-sec="' + k + '"' + (L[k] ? ' checked' : '') + '>' + t + '</label>';
+  return '<div class="grupo">' + marca('fisico', 'Análisis fisicoquímico') + '<div data-cuerpo="fisico"' + (L.fisico ? '' : ' hidden') + '><label>Examen visual</label><input data-k="examen_visual" value="' + h(L.examen_visual) + '"><div class="fila">' + [['color_astm', 'Color ASTM'], ['densidad_relativa', 'Densidad relativa'], ['tension_interfacial_dinas_cm', 'Tensión interfacial (mN/m)'], ['numero_acido_mg_koh_g', 'Acidez (mg KOH/g)'], ['agua_ppm', 'Agua (ppm)'], ['rigidez_dielectrica_kv', 'Rigidez dieléctrica (kV)']].map(x => entrada(x[0], x[1], L)).join('') + '</div></div></div>' +
+    '<div class="grupo">' + marca('pcb', 'PCB') + '<div data-cuerpo="pcb"' + (L.pcb ? '' : ' hidden') + '><div class="fila">' + AROCLORES.map(a => entrada('aroclores|aroclor_' + a, 'Aroclor ' + a + ' (ppm)', L)).join('') + '</div></div></div>' +
+    '<div class="grupo">' + marca('dga', 'Gases disueltos (solo registro)') + '<div data-cuerpo="dga"' + (L.dga ? '' : ' hidden') + '><div class="fila">' + GASES.map(g => entrada('gases|' + g[0], g[1] + ' (ppm)', L)).join('') + '</div></div></div>';
+}
+function resumenResultado(tipo, r) {
+  let filas = '', cab = [];
+  if (tipo === 'ttr') { cab = ['TAP', 'Fase', 'Teórica', 'Medida', 'Error %', 'Estado']; Object.keys(r.taps).forEach(t => Object.keys(r.taps[t].phases).forEach(f => { const x = r.taps[t].phases[f]; filas += '<tr><td>' + t + '</td><td>' + h(f) + '</td><td>' + x.appliedTheoreticalRatio.toFixed(3) + '</td><td>' + x.measuredRatio + '</td><td>' + x.errorPercent.toFixed(2) + '</td><td>' + chip(x.status) + '</td></tr>'; })); }
+  else if (tipo === 'devanados') { cab = ['Devanado', 'Fases', 'Ω', 'Desv. %', 'Estado']; const f = (n, ph) => Object.keys(ph).forEach(k => { filas += '<tr><td>' + n + '</td><td>' + k + '</td><td>' + ph[k].resistanceOhm + '</td><td>' + ph[k].deviationFromAvgPercent.toFixed(2) + '</td><td>' + chip(ph[k].status) + '</td></tr>'; }); r.taps.forEach(t => f('AT T' + t.tapPosition, t.phases)); if (r.secondary) f('BT', r.secondary.phases); }
+  else if (tipo === 'aislamiento') { if (r.metodo === 'simple') { cab = ['Combinación', 'Valor']; Object.keys(r.measurements).forEach(k => filas += '<tr><td>' + h(k) + '</td><td>' + r.measurements[k].resistenciaValor + ' ' + r.measurements[k].resistenciaUnidad + '</td></tr>'); } else { cab = ['Combinación', 'DAR', 'Calif.', 'IP', 'Calif.']; Object.keys(r.measurements).forEach(k => { const m = r.measurements[k]; filas += '<tr><td>' + h(k) + '</td><td>' + m.dar.toFixed(2) + '</td><td>' + chip(m.darRating) + '</td><td>' + m.ip.toFixed(2) + '</td><td>' + chip(m.ipRating) + '</td></tr>'; }); } }
+  else { cab = ['Análisis', 'Concepto']; const s = r.sections || {}; if (s.fisicoquimico) filas += '<tr><td>Fisicoquímico</td><td>' + chip(s.fisicoquimico.verdict) + '</td></tr>'; if (s.pcb) filas += '<tr><td>PCB (' + s.pcb.totalPcbPpm.toFixed(1) + ' ppm)</td><td>' + chip(s.pcb.verdict) + '</td></tr>'; if (s.dga) filas += '<tr><td>Gases disueltos</td><td>Registrado</td></tr>'; }
+  return '<div class="card"><h3>Resultado: ' + chip(r.overallVerdict) + '</h3><div class="tabla-scroll"><table><tr>' + cab.map(c => '<th>' + c + '</th>').join('') + '</tr>' + filas + '</table></div><p class="sub" style="margin-top:6px">Criterios de referencia, por confirmar.</p></div>';
+}
+function vistaPruebaForm(e, tipo, p) {
+  const clave = 'inf_borrador_' + (p ? p.id : e.id + '_' + tipo);
+  let b = null; try { b = JSON.parse(leer(clave)); } catch (x) { /* sin borrador */ }
+  const d = b || (p ? { fechaPrueba: p.fechaPrueba, instrumento: p.instrumento, ejecutor: p.ejecutor, condiciones: p.condiciones, lecturas: p.lecturas } : { fechaPrueba: hoy(), ejecutor: S.yo.nombre, lecturas: tipo === 'aceite' ? { fisico: true } : tipo === 'aislamiento' && claseDe(e) !== 'Transformador' ? { metodo: 'simple' } : {}, idCliente: uid() });
+  const volver = () => p ? vistaPrueba(p.id, () => vistaEquipo(e.id)) : vistaEquipo(e.id);
+  const dibujar = () => {
+    pintar(TIPOS[tipo], (b ? '<div class="nota">Se recuperó lo que estaba escribiendo. <button class="mini" id="descartar">Descartar</button></div>' : '') + '<div class="card"><div class="sub">' + h(e.tag + ' · ' + e.cliente) + '</div><div class="fila">' + campo('f_fecha', 'Fecha *', d.fechaPrueba, 'type="date"') + campo('f_ejec', 'Quién hizo la prueba *', d.ejecutor) + '</div>' + campo('f_inst', 'Instrumento utilizado', d.instrumento) + campo('f_cond', 'Condiciones (temperatura, humedad…)', d.condiciones) + '</div><div class="card" id="lect"><h3>Lecturas</h3>' + formularioLecturas(tipo, e, d.lecturas || {}) + '</div><div id="res"></div><div id="err"></div><button class="btn tec" id="calc">Calcular (vista previa)</button><button class="btn verde" id="ok">Guardar borrador</button>', volver);
+    const recoger = () => { d.fechaPrueba = val('f_fecha'); d.ejecutor = val('f_ejec'); d.instrumento = val('f_inst'); d.condiciones = val('f_cond'); d.lecturas = leerLecturas(); return d; };
+    document.querySelector('main').addEventListener('input', () => guardar(clave, JSON.stringify(recoger())));
+    document.querySelectorAll('[data-sec]').forEach(c => c.onchange = () => { document.querySelector('[data-cuerpo="' + c.dataset.sec + '"]').hidden = !c.checked; guardar(clave, JSON.stringify(recoger())); });
+    if ($('metodo')) $('metodo').onchange = () => { recoger(); dibujar(); };
+    if ($('mas_punto')) $('mas_punto').onclick = () => accion($('mas_punto'), async () => {
+      const n = (prompt('Nombre del punto de medición:') || '').replace(/\|/g, '/').trim().slice(0, 60); if (!n) return;
+      recoger(); d.lecturas.comb = d.lecturas.comb || {}; if (!d.lecturas.comb[n]) d.lecturas.comb[n] = {};
+      if (confirm('¿Guardar «' + n + '» en el catálogo para otros equipos de esta clase?')) await alCatalogo({ grupo: 'PUNTO', clase: claseDe(e), texto: n });
+      guardar(clave, JSON.stringify(d)); dibujar();
+    });
+    if ($('descartar')) $('descartar').onclick = () => { guardar(clave, null); vistaPruebaForm(e, tipo, p); };
+    $('calc').onclick = () => accion($('calc'), async () => { $('err').className = ''; $('err').textContent = ''; const r = await llamar('infCalcular', { idEquipo: e.id, tipo, lecturas: recoger().lecturas }); $('res').innerHTML = resumenResultado(tipo, r); $('res').scrollIntoView({ behavior: 'smooth' }); });
+    $('ok').onclick = () => accion($('ok'), async () => { const x = recoger(); const r = await llamar('infPruebaGuardar', { prueba: { id: p && p.id, idCliente: x.idCliente, idEquipo: e.id, tipo, fechaPrueba: x.fechaPrueba, instrumento: x.instrumento, ejecutor: x.ejecutor, condiciones: x.condiciones, lecturas: x.lecturas } }); guardar(clave, null); toast('Borrador guardado'); vistaPrueba(r.id, () => vistaEquipo(e.id)); });
+  };
+  dibujar();
+}
+async function vistaPrueba(id, volver) {
+  pintar('Prueba', '<p class="sub">Cargando…</p>', volver);
+  let p; try { p = await llamar('infPrueba', { id }); await catalogo(); if (!S.equipos.length) S.equipos = await llamar('infEquipos'); } catch (x) { return toast(x.message, true); }
+  const e = S.equipos.find(x => x.id === p.idEquipo) || { tag: '', cliente: '', taps: [] };
+  const puedeEditar = p.estado !== 'CERTIFICADA' && (p.creadoPor === S.yo.usuario || S.yo.permisos.aprobacion);
+  pintar(TIPOS[p.tipo], '<div class="card"><h3>' + h(e.tag) + '</h3><div class="sub">' + h(e.cliente) + '</div><div style="margin-top:6px">' + chip(p.estado) + '</div><div class="sub">Fecha ' + h(p.fechaPrueba) + ' · Realizó ' + h(p.ejecutor) + '</div>' + (p.instrumento ? '<div class="sub">Instrumento: ' + h(p.instrumento) + '</div>' : '') + (p.motivo ? '<div class="error">Devuelta: ' + h(p.motivo) + '</div>' : '') + (p.revisadoPor ? '<div class="sub">Revisó: ' + h(p.revisadoPor) + '</div>' : '') + '</div>' + resumenResultado(p.tipo, p.resultado) + '<div id="err"></div>' +
+    (p.estado === 'BORRADOR' && S.yo.permisos.aprobacion ? '<button class="btn verde" id="cert">Certificar</button><button class="btn sec" id="dev">Devolver con observación</button>' : '') +
+    (puedeEditar ? '<button class="btn sec" id="edit">Editar</button><button class="btn sec" id="del">Eliminar</button>' : ''), volver);
+  const recargar = () => vistaPrueba(id, volver);
+  if ($('cert')) $('cert').onclick = () => { if (confirm('¿Certificar esta prueba? Después no se podrá editar.')) accion($('cert'), async () => { await llamar('infPruebaCertificar', { id }); toast('Prueba certificada'); recargar(); }); };
+  if ($('dev')) $('dev').onclick = () => { const m = prompt('¿Qué debe corregirse?'); if (m) accion($('dev'), async () => { await llamar('infPruebaDevolver', { id, motivo: m }); toast('Prueba devuelta'); recargar(); }); };
+  if ($('edit')) $('edit').onclick = () => vistaPruebaForm(e, p.tipo, p);
+  if ($('del')) $('del').onclick = () => { if (confirm('¿Eliminar esta prueba?')) accion($('del'), async () => { await llamar('infPruebaEliminar', { id }); toast('Prueba eliminada'); volver(); }); };
+}
+async function vistaPruebas() {
+  pintar('Pruebas', '<p class="sub">Cargando…</p>');
+  let pr; try { [pr, S.equipos] = await Promise.all([llamar('infPruebas', {}), llamar('infEquipos')]); } catch (x) { return toast(x.message, true); }
+  if (S.vista !== 'pruebas') return;
+  pintar('Pruebas', '<select id="filtro" style="margin-bottom:10px"><option value="">Todas</option><option value="BORRADOR">Por revisar (borrador)</option><option value="DEVUELTA">Devueltas</option><option value="CERTIFICADA">Certificadas</option></select><div id="lista"></div>');
+  const lista = () => { const f = val('filtro'); $('lista').innerHTML = pr.filter(p => !f || p.estado === f).map(p => { const e = S.equipos.find(x => x.id === p.idEquipo) || {}; return '<div class="card click" data-id="' + p.id + '"><h3>' + TIPOS[p.tipo] + '</h3><div class="sub">' + h((e.tag || '') + ' · ' + (e.cliente || '')) + '</div><div class="sub">' + h(p.fechaPrueba + ' · ' + p.ejecutor) + '</div>' + chip(p.estado) + ' ' + chip(p.veredicto) + '</div>'; }).join('') || '<div class="card sub">No hay pruebas. Se registran desde un equipo.</div>';
+    document.querySelectorAll('#lista [data-id]').forEach(c => c.onclick = () => vistaPrueba(c.dataset.id, () => ir('pruebas'))); };
+  $('filtro').onchange = lista; lista();
+}
+
+// ───────── informes ─────────
+async function vistaInformes() {
+  pintar('Informes', '<p class="sub">Cargando…</p>');
+  let inf; try { [inf, S.plantillas] = await Promise.all([llamar('infInformes'), llamar('infPlantillas')]); } catch (x) { return toast(x.message, true); }
+  if (S.vista !== 'informes') return;
+  pintar('Informes', '<button class="btn verde" id="nuevo" style="margin:0 0 8px">+ Nuevo informe</button>' + '<button class="btn sec" id="cata" style="margin:0 0 8px">Catálogo de campo</button>' + (S.yo.permisos.plantillas ? '<button class="btn sec" id="plant" style="margin:0 0 12px">Plantillas por sector</button>' : '') +
+    (inf.map(i => '<div class="card click" data-id="' + i.id + '"><h3>' + h(i.titulo) + '</h3><div class="sub">' + h(i.cliente + (i.sitio ? ' · ' + i.sitio : '')) + '</div>' + chip(i.estado) + '</div>').join('') || '<div class="card sub">Aún no hay informes.</div>'));
+  $('nuevo').onclick = vistaInformeNuevo; $('cata').onclick = () => vistaCatalogo(); if ($('plant')) $('plant').onclick = vistaPlantillas;
+  document.querySelectorAll('[data-id]').forEach(c => c.onclick = () => vistaInforme(c.dataset.id));
+}
+async function vistaInformeNuevo() {
+  if (!S.equipos.length) { try { S.equipos = await llamar('infEquipos'); } catch (x) { /* sin equipos */ } }
+  const sectores = [...new Set(S.plantillas.map(p => p.sector))];
+  pintar('Nuevo informe', '<div class="card"><label>Plantilla (sector) *</label><select id="pl">' + sectores.map(s => '<optgroup label="' + h(s) + '">' + S.plantillas.filter(p => p.sector === s).map(p => '<option value="' + p.id + '">' + h(p.nombre) + '</option>').join('') + '</optgroup>').join('') + '</select>' +
+    campo('tit', 'Título del informe *', '') +
+    (S.equipos.length ? '<label>Equipo relacionado (opcional)</label><select id="eq"><option value="">—</option>' + S.equipos.map(e => '<option value="' + e.id + '">' + h(e.tag + ' · ' + e.cliente) + '</option>').join('') + '</select>' : '') +
+    (S.proyectos.length ? '<label>Proyecto de NODIA (opcional)</label><select id="proy"><option value="">—</option>' + S.proyectos.map(p => '<option value="' + h(p.idProyecto) + '">' + h(p.idProyecto + ' · ' + p.cliente) + '</option>').join('') + '</select>' : '') +
+    campo('cli', 'Cliente *', '') + campo('sit', 'Sitio', '') + '<div id="err"></div><button class="btn verde" id="ok">Crear informe</button></div>', () => ir('informes'));
+  const t = () => { const p = S.plantillas.find(x => x.id === val('pl')); if (p && (!val('tit') || S.plantillas.some(x => x.nombre === val('tit')))) $('tit').value = p.nombre; };
+  $('pl').onchange = t; t();
+  if ($('eq')) $('eq').onchange = () => { const e = S.equipos.find(x => x.id === val('eq')); if (e) { $('cli').value = e.cliente; $('sit').value = e.sitio; } };
+  if ($('proy')) $('proy').onchange = () => { const p = S.proyectos.find(x => x.idProyecto === val('proy')); if (p) $('cli').value = p.cliente; };
+  $('ok').onclick = () => accion($('ok'), async () => { const r = await llamar('infInformeGuardar', { informe: { idPlantilla: val('pl'), titulo: val('tit'), cliente: val('cli'), sitio: val('sit'), idEquipo: val('eq'), idProyecto: val('proy') } }); toast('Informe creado'); vistaInforme(r.id); });
+}
+const thumbs = {};
+async function vistaInforme(id) {
+  pintar('Informe', '<p class="sub">Cargando…</p>', () => ir('informes'));
+  S.vista = 'informes'; S.volverInforme = '';
+  let x, todas; try { [x, todas] = await Promise.all([llamar('infInforme', { id }), llamar('infPruebas', {}), catalogo()]); S.equipos = await llamar('infEquipos'); } catch (e) { return toast(e.message, true); }
+  const cert = todas.filter(c => c.estado === 'CERTIFICADA');
+  // la lista llega de la más reciente a la más antigua: se propone la última prueba de cada tipo
+  const ultimas = idEq => { const v = {}; todas.filter(c => c.idEquipo === idEq).forEach(c => { if (!v[c.tipo]) v[c.tipo] = c.id; }); return Object.values(v); };
+  const editable = x.estado !== 'CERTIFICADA' && (x.creadoPor === S.yo.usuario || S.yo.permisos.aprobacion);
+  const clave = 'inf_informe_' + id; let recuperado = false;
+  if (editable) { try { const b = JSON.parse(leer(clave)); if (b && b.base === x.actualizadoEn) { Object.assign(x, b.datos); recuperado = true; } } catch (e) { /* sin borrador */ } }
+  const base = x.actualizadoEn;
+  let posicion = 0;
+  const abiertos = {};          // secciones con el catálogo desplegado
+  const clasesDelInforme = () => { const ids = []; x.piezas.forEach(z => (z.equipos || []).forEach(q => ids.push(q.id))); return [...new Set(S.equipos.filter(e => ids.includes(e.id)).map(claseDe))]; };
+  const dibujar = () => {
+    if ($('tit')) posicion = window.scrollY;
+    const dis = editable ? '' : ' disabled';
+    const filas = (p, i, cols) => (p.filas && p.filas.length ? p.filas : [cols.map(() => '')]).map((f, j) => '<div class="grupo" data-fila="' + i + '">' + cols.map((c, k) => '<label>' + h(c) + '</label>' + (p.tipo === 'hallazgos' && k === 1 ? '<select data-c="' + k + '"' + dis + '>' + ['ALTA', 'MEDIA', 'BAJA'].map(g => '<option' + ((f[k] || 'MEDIA') === g ? ' selected' : '') + '>' + g + '</option>').join('') + '</select>' : '<input data-c="' + k + '" value="' + h(f[k]) + '"' + dis + '>')).join('') + (editable ? '<button class="mini" data-qf="' + i + '|' + j + '" style="margin-top:6px">Quitar fila</button>' : '') + '</div>').join('') + (editable ? '<button class="mini" data-mf="' + i + '" style="margin-top:8px">+ Fila</button>' : '');
+    // datos de la portada: los rótulos de la plantilla son el nombre del campo (en el celular ocupa la mitad)
+    const datosPortada = (p, i) => (p.filas || []).map((f, j) => (p.rotulos || []).includes(f[0]) ? '<div data-fila="' + i + '"><label>' + h(f[0]) + '</label><input type="hidden" data-c="0" value="' + h(f[0]) + '"><input data-c="1" value="' + h(f[1]) + '"' + dis + '></div>' : '<div class="grupo" data-fila="' + i + '"><label>Nombre del dato</label><input data-c="0" value="' + h(f[0]) + '"' + dis + '><label>Valor</label><input data-c="1" value="' + h(f[1]) + '"' + dis + '>' + (editable ? '<button class="mini" data-qf="' + i + '|' + j + '" style="margin-top:6px">Quitar</button>' : '') + '</div>').join('') + (editable ? '<button class="mini" data-mf="' + i + '" style="margin-top:8px">+ Otro dato</button>' : '');
+    const fotosDe = pieza => { const l = (x.fotos || []).filter(f => f.idPieza === pieza); return '<div class="fotos">' + l.map(f => '<div class="foto">' + (thumbs[f.id] ? '<img src="data:image/jpeg;base64,' + thumbs[f.id] + '" alt="">' : '<div class="ph"><button class="mini" data-ver="' + f.id + '">Ver foto</button></div>') + '<input data-pie="' + f.id + '" value="' + h(f.pie) + '" placeholder="Pie de foto"' + dis + '>' + (editable ? '<button class="mini" data-qfoto="' + f.id + '" style="width:100%;border:0">Quitar</button>' : '') + '</div>').join('') + '</div>' + (editable ? '<label class="btn sec" style="text-align:center">📷 Tomar o elegir foto<input type="file" accept="image/*" data-foto="' + pieza + '" multiple hidden></label>' + (x.idProyecto ? '<button class="btn sec" data-campo="' + pieza + '">📲 Fotos de Campo del proyecto</button>' : '') : ''); };
+    const protocolosDe = (idEq, q) => {
+      const sel = todas.filter(c => q.pruebas.includes(c.id)), elec = sel.filter(c => c.tipo !== 'aceite'), ace = sel.filter(c => c.tipo === 'aceite');
+      const aparte = elec.some(c => c.tipo === 'ttr' || c.tipo === 'devanados');
+      const estado = (tipo, nombre, lista) => {
+        const srv = ((x.protocolos || {})[idEq] || {})[tipo], igual = srv && srv.pruebas.slice().sort().join() === lista.map(c => c.id).sort().join();
+        if (!igual) return '<div class="sub">' + nombre + ' aparte · guarde el informe para ver su estado.</div>';
+        if (srv.documento) return '<div class="sub">✔ ' + nombre + ': <b>' + h(srv.documento.codigo) + '</b></div>';
+        const faltan = lista.filter(c => c.estado !== 'CERTIFICADA').length;
+        return '<div class="sub">⚠ Falta generar el ' + nombre.toLowerCase() + (faltan ? ' (primero certifique ' + faltan + (faltan === 1 ? ' prueba' : ' pruebas') + ')' : '') + '.</div>' + (!faltan && S.yo.permisos.aprobacion ? '<button class="mini" data-gen="' + idEq + '|' + tipo + '">Generar ' + nombre.toLowerCase() + '</button>' : '');
+      };
+      return (aparte ? estado('electrico', 'Protocolo eléctrico', elec) : elec.length ? '<div class="sub">Solo aislamiento: los valores salen en la tabla del informe.</div>' : '') + (ace.length ? estado('aceite', 'Protocolo de aceite', ace) : '');
+    };
+    const resultadosDe = (p, i) => {
+      const sel = p.equipos || [], igual = t => String(t || '').trim().toLowerCase();
+      let lista = S.equipos.filter(e => sel.some(q => q.id === e.id) || igual(e.cliente) === igual(x.cliente));
+      if (!lista.length) lista = S.equipos;
+      return '<p class="sub">Con TTR o devanados el protocolo eléctrico se entrega aparte; si solo hay aislamiento, los valores van en la tabla. El aceite siempre va aparte.</p>' + (lista.map(e => {
+        const q = sel.find(z => z.id === e.id), pr = todas.filter(c => c.idEquipo === e.id);
+        return '<div class="grupo"><label><input type="checkbox" data-eq="' + i + '" value="' + e.id + '"' + (q ? ' checked' : '') + dis + '><b>' + h(e.tag) + '</b> · ' + h(e.cliente) + '</label>' + (q ?
+          (pr.length ? pr.map(c => '<label><input type="checkbox" data-ep="' + i + '|' + e.id + '" data-t="' + c.tipo + '" value="' + c.id + '"' + (q.pruebas.includes(c.id) ? ' checked' : '') + dis + '>' + h(TIPOS[c.tipo] + ' · ' + c.fechaPrueba) + ' ' + chip(c.estado) + '</label>').join('') : '<p class="sub">Sin pruebas registradas.</p>') + (editable ? '<button class="mini" data-prueba="' + e.id + '" style="margin:8px 0">+ Registrar prueba de este equipo</button>' : '') +
+          protocolosDe(e.id, q) + medicionesDe(i, e.id, q) +
+          '<label>Estado del equipo</label><select data-ee="' + i + '|' + e.id + '"' + dis + '>' + ESTADOS_EQUIPO.map(v => '<option value="' + v + '"' + (q.estado === v ? ' selected' : '') + '>' + (v || '— No indicar —') + '</option>').join('') + '</select>' +
+          '<label>Diagnóstico y observaciones</label><textarea data-en="' + i + '|' + e.id + '"' + dis + '>' + h(q.nota) + '</textarea>' : '') + '</div>';
+      }).join('') || '<p class="sub">Todavía no hay equipos.</p>') + (editable ? '<button class="btn sec" data-equipo="' + i + '">+ Equipo nuevo (celda, seccionador, tablero…)</button>' : '');
+    };
+    const selector = (p, i) => {
+      if (!editable || !p.catalogo) return '';
+      if (!abiertos[p.uid]) return '<button class="mini" data-abrir="' + i + '" style="margin-top:8px">📋 Elegir del catálogo</button>';
+      const filtro = abiertos[p.uid].clase, del = clasesDelInforme(), ya = new Set(p.items || []), hallazgo = p.catalogo === 'HALLAZGO';
+      const items = delGrupo(p.catalogo).filter(z => filtro === '*' ? true : filtro ? z.clase === filtro : (!z.clase || del.includes(z.clase)));
+      const deClase = [['', 'General']].concat(clases().map(z => [z, z]));
+      return '<div class="grupo"><label>Mostrar</label><select data-cc="' + i + '">' + opciones([['', 'General y equipos del informe'], ['*', 'Todo el catálogo']].concat(clases().map(z => [z, z])), filtro) + '</select><input data-cq="' + i + '" placeholder="Buscar…" style="margin-top:8px">' +
+        '<div class="catalogo">' + (items.map(z => '<label class="item"><input type="checkbox" data-ci="' + i + '" value="' + z.id + '"' + (ya.has(z.texto) ? ' checked disabled' : '') + '><span>' + h(z.texto) + (z.clase ? '<small>' + h(z.clase) + '</small>' : '') + '</span></label>').join('') || '<p class="sub">Nada guardado para este filtro.</p>') + '</div>' +
+        (hallazgo ? '<label><input type="checkbox" data-crec="' + i + '" checked>Pasar su recomendación a Conclusiones</label>' : '') + '<button class="btn tec" data-poner="' + i + '">Agregar los marcados</button>' +
+        '<label>¿No está en la lista? Escríbalo</label><textarea data-cn="' + i + '" style="min-height:60px"></textarea>' + (hallazgo ? '<label>Recomendación (opcional)</label><input data-cr="' + i + '">' : '') +
+        '<label>Es de la clase</label><select data-ck="' + i + '">' + opciones(deClase, del.length === 1 ? del[0] : '') + '</select><label><input type="checkbox" data-cg="' + i + '" checked>Guardarlo en el catálogo para próximos informes</label>' +
+        '<div class="botones"><button class="btn verde" data-nuevo="' + i + '">Agregar este</button><button class="btn sec" data-cerrar="' + i + '">Cerrar</button></div></div>';
+    };
+    const medicionesDe = (i, idEq, q) => '<label>Otras mediciones (puesta a tierra, contactos, temperatura…)</label>' + (q.mediciones || []).map((f, j) => '<div class="med" data-med="' + i + '|' + idEq + '"><input data-m="0" list="dl_med" value="' + h(f[0]) + '" placeholder="Medición" aria-label="Medición"' + dis + '><div class="fila"><input data-m="1" list="dl_punto" value="' + h(f[1]) + '" placeholder="Punto" aria-label="Punto"' + dis + '><input data-m="2" value="' + h(f[2]) + '" placeholder="Valor y unidad" aria-label="Valor y unidad"' + dis + '></div>' + (editable ? '<button class="mini" data-mq="' + i + '|' + idEq + '|' + j + '">Quitar</button>' : '') + '</div>').join('') + (editable ? '<div><button class="mini" data-mm="' + i + '|' + idEq + '">+ Medición</button></div>' : '');
+    const cuerpo = (p, i) => {
+      if (p.tipo === 'resultados') return resultadosDe(p, i);
+      if (p.tipo === 'anexos') return '<p class="sub">Los protocolos que se entregan aparte se listan solos con su código. Agregue aquí otros anexos, uno por renglón.</p><textarea data-p="' + i + '" data-f="items"' + dis + '>' + h((p.items || []).join('\n')) + '</textarea>';
+      if (p.tipo === 'texto' || p.tipo === 'conclusiones') return '<textarea data-p="' + i + '" data-f="texto" placeholder="' + h(p.ayuda || '') + '"' + dis + '>' + h(p.texto) + '</textarea>';
+      if (p.tipo === 'lista') return '<textarea data-p="' + i + '" data-f="items" placeholder="Un elemento por renglón"' + dis + '>' + h((p.items || []).join('\n')) + '</textarea>' + selector(p, i);
+      if (p.tipo === 'ficha' && p.enPortada) return '<p class="sub">Estos datos salen en la portada, junto con el cliente. Los que deje vacíos no se imprimen.</p>' + datosPortada(p, i);
+      if (p.tipo === 'ficha') return (x.idEquipo && /equipo|transformador/i.test(p.titulo) ? '<p class="sub">Si la deja vacía, el PDF imprime la ficha del equipo relacionado.</p>' : '') + filas(p, i, ['Rótulo', 'Valor']);
+      if (p.tipo === 'tabla') return filas(p, i, p.columnas);
+      if (p.tipo === 'hallazgos') return filas(p, i, ['Hallazgo', 'Gravedad', 'Recomendación']);
+      if (p.tipo === 'protocolos') { const l = cert.filter(c => !x.idEquipo || c.idEquipo === x.idEquipo); return l.length ? l.map(c => { const e = S.equipos.find(q => q.id === c.idEquipo) || {}; return '<label><input type="checkbox" data-pp="' + i + '" value="' + c.id + '"' + ((p.pruebas || []).includes(c.id) ? ' checked' : '') + dis + '>' + h(TIPOS[c.tipo] + ' · ' + c.fechaPrueba + ' · ' + (e.tag || '')) + '</label>'; }).join('') : '<p class="sub">No hay pruebas certificadas para incluir.</p>'; }
+      if (p.tipo === 'fotos') { const g = p.grupos || [], tiene = u => (x.fotos || []).some(f => f.idPieza === u);
+        return (!g.length || tiene(p.uid) ? fotosDe(p.uid) : '') + g.map((z, j) => '<div class="grupo"><label>Título del grupo</label><input data-g="' + i + '|' + j + '" value="' + h(z.titulo) + '" placeholder="Ej: Fuga de aceite y estado del tanque"' + dis + '>' + fotosDe(z.uid) + (editable && !tiene(z.uid) ? '<button class="mini" data-qg="' + i + '|' + j + '">Quitar grupo</button>' : '') + '</div>').join('') + (editable ? '<button class="mini" data-mg="' + i + '" style="margin-top:8px">+ Grupo de fotos</button>' : ''); }
+      return '<p class="sub">Salto de página.</p>';
+    };
+    pintar('Informe', (recuperado ? '<div class="nota">Se recuperaron cambios sin guardar. <button class="mini" id="descartar">Descartar</button></div>' : '') + '<div class="card"><label>Título</label><input id="tit" value="' + h(x.titulo) + '"' + dis + '><div class="fila">' + campo('cli', 'Cliente', x.cliente, dis) + campo('sit', 'Sitio', x.sitio, dis) + '</div><div style="margin-top:8px">' + chip(x.estado) + '</div>' + (x.motivo ? '<div class="error">Devuelto: ' + h(x.motivo) + '</div>' : '') + '</div>' +
+      x.piezas.map((p, i) => '<div class="card"><div class="pieza-top"><strong>' + h(p.titulo || PIEZAS[p.tipo]) + '</strong>' + (editable ? '<button class="mini" data-sube="' + i + '" aria-label="Subir">↑</button><button class="mini" data-baja="' + i + '" aria-label="Bajar">↓</button><button class="mini" data-qp="' + i + '" aria-label="Quitar">✕</button>' : '') + '</div>' + cuerpo(p, i) + '</div>').join('') +
+      '<datalist id="dl_med">' + delGrupo('MEDICION').map(z => '<option value="' + h(z.texto) + '">' + h(z.detalle) + '</option>').join('') + '</datalist><datalist id="dl_punto">' + [...new Set(delGrupo('PUNTO').map(z => z.texto))].map(z => '<option value="' + h(z) + '"></option>').join('') + '</datalist>' +
+      (editable ? '<div class="card"><label>Agregar sección</label><div class="fila"><select id="ntipo">' + Object.keys(PIEZAS).map(k => '<option value="' + k + '">' + PIEZAS[k] + '</option>').join('') + '</select><input id="ntit" placeholder="Título"></div><input id="ncol" placeholder="Columnas de la tabla, separadas por coma" style="margin-top:8px" hidden><select id="ncat" style="margin-top:8px" hidden><option value="">Lista sin catálogo</option>' + opciones(['ACTIVIDAD', 'HERRAMIENTA', 'HALLAZGO', 'CONCLUSION'].map(g => [g, 'Catálogo: ' + GRUPOS[g]]), '') + '</select><button class="mini" id="agregar" style="margin-top:8px">+ Agregar</button></div>' : '') +
+      '<div id="err"></div>' + (editable ? '<button class="btn verde" id="ok">Guardar informe</button>' : '') + '<button class="btn tec" id="prev">Vista previa del PDF</button>' +
+      (x.estado === 'BORRADOR' && S.yo.permisos.aprobacion ? '<button class="btn" id="cert">Certificar informe</button><button class="btn sec" id="dev">Devolver con observación</button>' : '') +
+      (x.estado === 'CERTIFICADA' && S.yo.permisos.aprobacion ? '<button class="btn verde" id="emitir">Generar PDF final</button>' : '') +
+      (editable ? '<button class="btn sec" id="del">Eliminar informe</button>' : ''), () => ir('informes'));
+    conectar();
+    if (posicion) { window.scrollTo(0, posicion); posicion = 0; }
+  };
+  const recoger = () => {
+    if (!editable) return x;
+    x.titulo = val('tit'); x.cliente = val('cli'); x.sitio = val('sit');
+    x.piezas.forEach((p, i) => {
+      document.querySelectorAll('[data-p="' + i + '"]').forEach(c => { if (c.dataset.f === 'items') p.items = c.value.split('\n').map(s => s.trim()).filter(Boolean); else p[c.dataset.f] = c.value; });
+      const fs = document.querySelectorAll('[data-fila="' + i + '"]'); if (fs.length) p.filas = Array.from(fs).map(f => Array.from(f.querySelectorAll('[data-c]')).map(c => c.value));
+      if (p.tipo === 'protocolos') p.pruebas = Array.from(document.querySelectorAll('[data-pp="' + i + '"]:checked')).map(c => c.value);
+      if (p.tipo === 'fotos') (p.grupos || []).forEach((z, j) => { const c = document.querySelector('[data-g="' + i + '|' + j + '"]'); if (c) z.titulo = c.value; });
+      if (p.tipo === 'resultados' && document.querySelector('[data-eq="' + i + '"]')) p.equipos = Array.from(document.querySelectorAll('[data-eq="' + i + '"]:checked')).map(c => {
+        const k = i + '|' + c.value, antes = (p.equipos || []).find(q => q.id === c.value), cajas = document.querySelectorAll('[data-ep="' + k + '"]'), est = document.querySelector('[data-ee="' + k + '"]'), nota = document.querySelector('[data-en="' + k + '"]');
+        if (!antes) return { id: c.value, pruebas: ultimas(c.value), estado: '', nota: '', mediciones: [] };
+        const med = document.querySelectorAll('[data-med="' + k + '"]');
+        return { id: c.value, pruebas: cajas.length ? Array.from(cajas).filter(b => b.checked).map(b => b.value) : antes.pruebas, estado: est ? est.value : antes.estado, nota: nota ? nota.value : antes.nota, mediciones: med.length ? Array.from(med).map(f => Array.from(f.querySelectorAll('[data-m]')).map(z => z.value)) : antes.mediciones || [] };
+      });
+    });
+    (x.fotos || []).forEach(f => { const c = document.querySelector('[data-pie="' + f.id + '"]'); if (c) f.pie = c.value; });
+    return x;
+  };
+  const local = () => guardar(clave, JSON.stringify({ base, datos: { titulo: x.titulo, cliente: x.cliente, sitio: x.sitio, piezas: x.piezas } }));
+  const grabar = async () => { recoger(); const fotos = x.fotos; const r = await llamar('infInformeGuardar', { informe: { id, titulo: x.titulo, cliente: x.cliente, sitio: x.sitio, idEquipo: x.idEquipo, idProyecto: x.idProyecto, piezas: x.piezas } }); for (const f of fotos || []) { const prev = (r.fotos || []).find(q => q.id === f.id); if (prev && prev.pie !== f.pie) await llamar('infFotoPie', { id: f.id, pie: f.pie }); } guardar(clave, null); return r; };
+  const mover = (i, d) => { recoger(); const j = i + d; if (j < 0 || j >= x.piezas.length) return; [x.piezas[i], x.piezas[j]] = [x.piezas[j], x.piezas[i]]; local(); dibujar(); };
+  const conectar = () => {
+    const q = (s, f) => document.querySelectorAll(s).forEach(f);
+    if (editable) document.querySelector('main').addEventListener('input', () => { recoger(); local(); });
+    q('[data-sube]', b => b.onclick = () => mover(+b.dataset.sube, -1)); q('[data-baja]', b => b.onclick = () => mover(+b.dataset.baja, 1));
+    q('[data-qp]', b => b.onclick = () => { if (!confirm('¿Quitar esta sección?')) return; recoger(); x.piezas.splice(+b.dataset.qp, 1); local(); dibujar(); });
+    q('[data-mf]', b => b.onclick = () => { recoger(); const p = x.piezas[+b.dataset.mf]; p.filas = (p.filas || []).concat([(p.tipo === 'tabla' ? p.columnas : p.tipo === 'ficha' ? [0, 0] : [0, 0, 0]).map(() => '')]); local(); dibujar(); });
+    q('[data-qf]', b => b.onclick = () => { recoger(); const [i, j] = b.dataset.qf.split('|').map(Number); x.piezas[i].filas.splice(j, 1); local(); dibujar(); });
+    q('[data-eq]', c => c.onchange = () => { recoger(); local(); dibujar(); });
+    q('[data-ep]', c => c.onchange = () => { if (c.checked) q('[data-ep="' + c.dataset.ep + '"][data-t="' + c.dataset.t + '"]', o => { if (o !== c) o.checked = false; }); const y = window.scrollY; recoger(); local(); dibujar(); window.scrollTo(0, y); });
+    q('[data-gen]', b => b.onclick = () => accion(b, async () => {
+      const [idEq, tipo] = b.dataset.gen.split('|'), pruebas = x.protocolos[idEq][tipo].pruebas;
+      if (!confirm('Se generará el protocolo con su consecutivo. ¿Continuar?')) return;
+      if (editable) await grabar();
+      const r = await llamar('infDocumentoGenerar', { tipo, pruebas }); await vistaInforme(id); mostrarPdf(r);
+    }));
+    const sumar = (p, textos) => { p.items = p.items || []; textos.forEach(t => { if (t && !p.items.includes(t)) p.items.push(t); }); };
+    const aConclusiones = recs => { const z = x.piezas.find(p => p.tipo === 'lista' && p.catalogo === 'CONCLUSION'); if (z) sumar(z, recs.filter(Boolean)); };
+    const marca = (k, i) => document.querySelector('[data-' + k + '="' + i + '"]');
+    q('[data-abrir]', b => b.onclick = () => { recoger(); abiertos[x.piezas[+b.dataset.abrir].uid] = { clase: '' }; dibujar(); });
+    q('[data-cerrar]', b => b.onclick = () => { recoger(); delete abiertos[x.piezas[+b.dataset.cerrar].uid]; dibujar(); });
+    q('[data-cc]', s => s.onchange = () => { recoger(); abiertos[x.piezas[+s.dataset.cc].uid].clase = s.value; dibujar(); });
+    q('[data-cq]', b => b.oninput = () => { const t = b.value.toLowerCase(); b.closest('.grupo').querySelectorAll('.item').forEach(l => l.hidden = !l.textContent.toLowerCase().includes(t)); });
+    q('[data-poner]', b => b.onclick = () => {
+      const i = +b.dataset.poner, elegidos = Array.from(document.querySelectorAll('[data-ci="' + i + '"]:checked:not(:disabled)')).map(z => S.catalogo.find(k => k.id === z.value)).filter(Boolean);
+      if (!elegidos.length) return toast('Marque al menos uno.', true);
+      const rec = marca('crec', i), conRec = rec && rec.checked; recoger(); sumar(x.piezas[i], elegidos.map(z => z.texto)); if (conRec) aConclusiones(elegidos.map(z => z.detalle)); local(); dibujar(); toast(elegidos.length === 1 ? 'Agregado' : elegidos.length + ' agregados');
+    });
+    q('[data-nuevo]', b => b.onclick = () => accion(b, async () => {
+      const i = +b.dataset.nuevo, p = x.piezas[i], texto = marca('cn', i).value.replace(/\s+/g, ' ').trim(); if (!texto) throw new Error('Escriba el texto.');
+      const rec = marca('cr', i) ? marca('cr', i).value.trim() : '', conRec = marca('crec', i) && marca('crec', i).checked;
+      if (marca('cg', i).checked) await alCatalogo({ grupo: p.catalogo, clase: marca('ck', i).value, texto, detalle: rec });
+      recoger(); sumar(p, [texto]); if (conRec) aConclusiones([rec]); local(); dibujar(); toast('Agregado');
+    }));
+    const delEquipo = clave => { const [i, idEq] = clave.split('|'); return x.piezas[+i].equipos.find(z => z.id === idEq); };
+    q('[data-mm]', b => b.onclick = () => { recoger(); const z = delEquipo(b.dataset.mm); z.mediciones = (z.mediciones || []).concat([['', '', '']]); local(); dibujar(); });
+    q('[data-mq]', b => b.onclick = () => { recoger(); delEquipo(b.dataset.mq).mediciones.splice(+b.dataset.mq.split('|')[2], 1); local(); dibujar(); });
+    q('[data-prueba]', b => b.onclick = () => accion(b, async () => { if (editable) await grabar(); S.volverInforme = id; vistaEquipo(b.dataset.prueba); }));
+    q('[data-equipo]', b => b.onclick = () => accion(b, async () => {
+      await grabar(); const i = +b.dataset.equipo;
+      // el equipo creado desde aquí queda incluido en el informe
+      vistaEquipoForm({ cliente: x.cliente, sitio: x.sitio }, async r => {
+        if (r) { x.piezas[i].equipos = (x.piezas[i].equipos || []).concat({ id: r.id, pruebas: [], estado: '', nota: '', mediciones: [] }); try { await llamar('infInformeGuardar', { informe: { id, titulo: x.titulo, cliente: x.cliente, sitio: x.sitio, idEquipo: x.idEquipo, idProyecto: x.idProyecto, piezas: x.piezas } }); } catch (e) { toast(e.message, true); } }
+        vistaInforme(id);
+      });
+    }));
+    q('[data-mg]', b => b.onclick = () => { recoger(); const p = x.piezas[+b.dataset.mg]; p.grupos = (p.grupos || []).concat({ uid: uid().slice(3, 13), titulo: '' }); local(); dibujar(); });
+    q('[data-qg]', b => b.onclick = () => { recoger(); const [i, j] = b.dataset.qg.split('|').map(Number); x.piezas[i].grupos.splice(j, 1); local(); dibujar(); });
+    q('[data-ver]', b => b.onclick = () => accion(b, async () => { recoger(); const r = await llamar('infFotoVer', { id: b.dataset.ver }); thumbs[r.id] = r.b64; dibujar(); }));
+    q('[data-qfoto]', b => b.onclick = () => { if (confirm('¿Quitar esta foto?')) accion(b, async () => { recoger(); await llamar('infFotoEliminar', { id: b.dataset.qfoto }); x.fotos = x.fotos.filter(f => f.id !== b.dataset.qfoto); dibujar(); }); });
+    q('[data-campo]', b => b.onclick = () => accion(b, async () => {
+      recoger(); const r = await grabar(); x.actualizadoEn = r.actualizadoEn;
+      const lista = await llamar('infBandeja', { idProyecto: x.idProyecto }), pieza = b.dataset.campo;
+      const m = document.createElement('div'); m.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:40;overflow:auto;padding:16px';
+      m.innerHTML = '<div class="card" style="max-width:900px;margin:0 auto"><h3>Fotos de Campo del proyecto</h3>' + (lista.length
+        ? '<p class="sub">Marque las fotos que van en este grupo. Las que ya usó siguen disponibles.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px">' + lista.map(f => '<label style="margin:0;border:1px solid var(--borde);border-radius:9px;overflow:hidden;background:#fff;font-weight:400;color:var(--texto);cursor:pointer;display:block">' + (f.mini ? '<img src="data:image/jpeg;base64,' + f.mini + '" alt="" style="width:100%;height:100px;object-fit:cover;display:block">' : '<div style="height:100px;display:flex;align-items:center;justify-content:center;color:var(--suave);font-size:13px">Sin vista</div>') + '<span style="display:flex;gap:6px;align-items:flex-start;padding:6px;font-size:12.5px"><input type="checkbox" value="' + h(f.id) + '" style="width:18px;height:18px;margin:0;flex:none"><span>' + h(f.pie || f.creadoPor || '') + '</span></span></label>').join('') + '</div>'
+        : '<div class="nota">Aún no hay fotos de este proyecto. Envíelas desde la app NODIA Campo (opción «Enviar al informe»).</div>') +
+        '<div class="botones" style="margin-top:12px">' + (lista.length ? '<button class="btn verde" id="bfok">Agregar al informe</button>' : '') + '<button class="btn sec" id="bfno">Cerrar</button></div></div>';
+      document.body.appendChild(m);
+      m.querySelector('#bfno').onclick = () => m.remove();
+      if (m.querySelector('#bfok')) m.querySelector('#bfok').onclick = () => { const ids = [...m.querySelectorAll('input:checked')].map(i => i.value); if (!ids.length) return toast('Marque al menos una foto.', true); accion(m.querySelector('#bfok'), async () => { const nuevas = await llamar('infFotoDeBandeja', { idInforme: id, idPieza: pieza, ids }); nuevas.forEach(f => { if (f.mini) thumbs[f.id] = f.mini; x.fotos = (x.fotos || []).concat({ id: f.id, idPieza: f.idPieza, pie: f.pie }); }); m.remove(); toast(nuevas.length + ' foto(s) agregadas'); dibujar(); }); };
+    }));
+    q('[data-foto]', inp => inp.onchange = () => accion(null, async () => {
+      const archivos = Array.from(inp.files || []); if (!archivos.length) return;
+      const pieza = inp.dataset.foto; const r = await grabar(); x.actualizadoEn = r.actualizadoEn;      // la sección debe existir en el servidor
+      let n = 0;
+      for (const a of archivos) { toast('Subiendo foto ' + (++n) + ' de ' + archivos.length + '…'); const b64 = await reducir(a); const f = await llamar('infFotoSubir', { idInforme: id, idPieza: pieza, b64, pie: '' }); thumbs[f.id] = b64; x.fotos = (x.fotos || []).concat(f); }
+      toast('Fotos guardadas'); dibujar();
+    }));
+    if ($('ntipo')) $('ntipo').onchange = () => { $('ncol').hidden = val('ntipo') !== 'tabla'; $('ncat').hidden = val('ntipo') !== 'lista'; };
+    if ($('agregar')) $('agregar').onclick = () => { recoger(); const tipo = val('ntipo'), titulo = val('ntit') || PIEZAS[tipo]; const p = { tipo, titulo, uid: uid().slice(3, 13) }; if (tipo === 'tabla') { p.columnas = val('ncol').split(',').map(s => s.trim()).filter(Boolean); if (!p.columnas.length) return toast('Escriba las columnas de la tabla.', true); } if (tipo === 'lista' && val('ncat')) p.catalogo = val('ncat'); x.piezas.push(p); local(); dibujar(); };
+    if ($('descartar')) $('descartar').onclick = () => { guardar(clave, null); vistaInforme(id); };
+    if ($('ok')) $('ok').onclick = () => accion($('ok'), async () => { await grabar(); toast('Informe guardado'); vistaInforme(id); });
+    $('prev').onclick = () => accion($('prev'), async () => { if (editable) { const r = await grabar(); x.actualizadoEn = r.actualizadoEn; } mostrarPdf(await llamar('infVistaPrevia', { tipo: 'informe', idInforme: id })); });
+    if ($('cert')) $('cert').onclick = () => { if (confirm('¿Certificar el informe? Después no se podrá editar.')) accion($('cert'), async () => { if (editable) await grabar(); await llamar('infInformeCertificar', { id }); toast('Informe certificado'); vistaInforme(id); }); };
+    if ($('dev')) $('dev').onclick = () => { const m = prompt('¿Qué debe corregirse?'); if (m) accion($('dev'), async () => { await llamar('infInformeDevolver', { id, motivo: m }); toast('Informe devuelto'); vistaInforme(id); }); };
+    if ($('emitir')) $('emitir').onclick = () => accion($('emitir'), async () => mostrarPdf(await llamar('infDocumentoGenerar', { tipo: 'informe', idInforme: id })));
+    if ($('del')) $('del').onclick = () => { if (confirm('¿Eliminar este informe?')) accion($('del'), async () => { await llamar('infInformeEliminar', { id }); guardar(clave, null); toast('Informe eliminado'); ir('informes'); }); };
+  };
+  dibujar();
+}
+function reducir(archivo) {          // reduce a 1280 px y JPEG antes de subir (en la hoja se ven a menos de 9 cm)
+  return new Promise((ok, mal) => {
+    const img = new Image(), url = URL.createObjectURL(archivo);
+    img.onload = () => { const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.78).split(',')[1]); };
+    img.onerror = () => { URL.revokeObjectURL(url); mal(new Error('No se pudo leer la imagen. Use una foto JPG o PNG.')); };
+    img.src = url;
+  });
+}
+
+// ───────── plantillas (administrador) ─────────
+function vistaPlantillas() {
+  pintar('Plantillas', '<button class="btn verde" id="nueva" style="margin:0 0 12px">+ Nueva plantilla</button>' + S.plantillas.map(p => '<div class="card click" data-id="' + p.id + '"><h3>' + h(p.nombre) + '</h3><div class="sub">' + h(p.sector) + ' · ' + p.piezas.length + ' secciones · versión ' + p.version + '</div></div>').join(''), () => ir('informes'));
+  $('nueva').onclick = () => vistaPlantilla({ nombre: '', sector: '', piezas: [{ tipo: 'texto', titulo: 'Objeto y alcance' }] });
+  document.querySelectorAll('[data-id]').forEach(c => c.onclick = () => vistaPlantilla(JSON.parse(JSON.stringify(S.plantillas.find(p => p.id === c.dataset.id)))));
+}
+function vistaPlantilla(p) {
+  const recoger = () => { p.nombre = val('pn'); p.sector = val('ps'); p.piezas = Array.from(document.querySelectorAll('[data-pz]')).map(g => Object.assign({}, p.piezas[+g.dataset.pz], { tipo: g.querySelector('.t').value, titulo: g.querySelector('.ti').value.trim(), columnas: g.querySelector('.co').value.split(',').map(s => s.trim()).filter(Boolean), catalogo: g.querySelector('.ca').value })); };
+  const dibujar = () => {
+    pintar(p.id ? 'Editar plantilla' : 'Nueva plantilla', '<div class="card">' + campo('pn', 'Nombre *', p.nombre) + campo('ps', 'Sector *', p.sector, 'placeholder="Ej: Subestaciones, Solar, Tableros"') + '</div>' +
+      p.piezas.map((z, i) => '<div class="card" data-pz="' + i + '"><div class="pieza-top"><strong>Sección ' + (i + 1) + '</strong><button class="mini" data-s="' + i + '">↑</button><button class="mini" data-q="' + i + '">✕</button></div><label>Tipo</label><select class="t">' + Object.keys(PIEZAS).map(k => '<option value="' + k + '"' + (z.tipo === k ? ' selected' : '') + '>' + PIEZAS[k] + '</option>').join('') + '</select><label>Título</label><input class="ti" value="' + h(z.titulo) + '"><div' + (z.tipo === 'tabla' ? '' : ' hidden') + '><label>Columnas (separadas por coma)</label><input class="co" value="' + h((z.columnas || []).join(', ')) + '"></div><div' + (z.tipo === 'lista' ? '' : ' hidden') + '><label>Catálogo que ofrece</label><select class="ca"><option value="">Ninguno</option>' + opciones(['ACTIVIDAD', 'HERRAMIENTA', 'HALLAZGO', 'CONCLUSION'].map(g => [g, GRUPOS[g]]), z.catalogo || '') + '</select></div></div>').join('') +
+      '<button class="mini" id="mas">+ Sección</button><div id="err"></div><button class="btn verde" id="ok">Guardar plantilla</button>' + (p.id ? '<button class="btn sec" id="del">Eliminar plantilla</button>' : ''), vistaPlantillas);
+    document.querySelectorAll('.t').forEach(s => s.onchange = () => { recoger(); dibujar(); });
+    document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { recoger(); p.piezas.splice(+b.dataset.q, 1); dibujar(); });
+    document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { recoger(); const i = +b.dataset.s; if (i > 0) [p.piezas[i - 1], p.piezas[i]] = [p.piezas[i], p.piezas[i - 1]]; dibujar(); });
+    $('mas').onclick = () => { recoger(); p.piezas.push({ tipo: 'texto', titulo: '' }); dibujar(); };
+    $('ok').onclick = () => accion($('ok'), async () => { recoger(); await llamar('infPlantillaGuardar', { plantilla: p }); S.plantillas = await llamar('infPlantillas'); toast('Plantilla guardada'); vistaPlantillas(); });
+    if ($('del')) $('del').onclick = () => { if (confirm('¿Eliminar la plantilla? Los informes ya creados no cambian.')) accion($('del'), async () => { await llamar('infPlantillaEliminar', { id: p.id }); S.plantillas = await llamar('infPlantillas'); vistaPlantillas(); }); };
+  };
+  dibujar();
+}
+
+// ───────── catálogo de campo (administrar) ─────────
+async function vistaCatalogo(g = 'HALLAZGO', filtro = '*', editado) {
+  pintar('Catálogo de campo', '<p class="sub">Cargando…</p>', () => ir('informes'));
+  try { await catalogo(!editado); } catch (x) { return toast(x.message, true); }
+  const conClase = g !== 'CLASE', items = delGrupo(g).filter(z => !conClase || filtro === '*' || z.clase === filtro), deClase = [['', 'General']].concat(clases().map(z => [z, z]));
+  const rotulo = { HALLAZGO: 'Hallazgo', ACTIVIDAD: 'Actividad', HERRAMIENTA: 'Equipo o herramienta', CONCLUSION: 'Conclusión', CLASE: 'Nombre de la clase', PUNTO: 'Punto de medición', PLACA: 'Nombre del dato', MEDICION: 'Nombre de la medición' }[g];
+  pintar('Catálogo de campo', '<div class="card"><label>Qué quiere ver</label><select id="cg">' + opciones(Object.entries(GRUPOS), g) + '</select>' + (conClase ? '<label>Clase de equipo</label><select id="cf">' + opciones([['*', 'Todas']].concat(deClase), filtro) + '</select>' : '') + '</div>' +
+    '<div class="card"><h3>' + (editado ? 'Corregir' : 'Agregar') + '</h3>' + (conClase ? '<label>Es de la clase</label><select id="ck">' + opciones(deClase, editado ? editado.clase : filtro === '*' ? '' : filtro) + '</select>' : '') + '<label>' + rotulo + '</label><textarea id="ct" style="min-height:60px">' + h(editado ? editado.texto : '') + '</textarea>' +
+    (g === 'HALLAZGO' ? campo('cd', 'Recomendación (opcional)', editado ? editado.detalle : '') : g === 'MEDICION' ? campo('cd', 'Unidad', editado ? editado.detalle : '') : '') + '<div id="err"></div><button class="btn verde" id="ok">Guardar</button>' + (editado ? '<button class="btn sec" id="no">Cancelar</button>' : '') + '</div>' +
+    '<p class="sub" style="margin:4px 2px 8px">' + items.length + ' en la lista</p>' + items.map(z => '<div class="card"><div>' + h(z.texto) + '</div>' + (z.detalle ? '<div class="sub">' + (g === 'HALLAZGO' ? 'Recomendación: ' : 'Unidad: ') + h(z.detalle) + '</div>' : '') + (conClase ? '<div class="sub">' + h(z.clase || 'General') + '</div>' : '') + (z.creadoPor === S.yo.usuario || S.yo.permisos.plantillas ? '<button class="mini" data-ed="' + z.id + '" style="margin-top:8px">Corregir</button> <button class="mini" data-del="' + z.id + '">Borrar</button>' : '') + '</div>').join(''), () => ir('informes'));
+  $('cg').onchange = () => vistaCatalogo(val('cg'));
+  if ($('cf')) $('cf').onchange = () => vistaCatalogo(g, $('cf').value);
+  if ($('no')) $('no').onclick = () => vistaCatalogo(g, filtro);
+  $('ok').onclick = () => accion($('ok'), async () => { await alCatalogo({ id: editado && editado.id, grupo: g, clase: val('ck'), texto: val('ct'), detalle: val('cd') }); toast('Guardado'); vistaCatalogo(g, filtro); });
+  document.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => vistaCatalogo(g, filtro, delGrupo(g).find(z => z.id === b.dataset.ed)));
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (confirm('¿Borrar este elemento del catálogo? Los informes ya hechos no cambian.')) accion(b, async () => { await llamar('infCatalogoEliminar', { id: b.dataset.del }); S.catalogo = S.catalogo.filter(z => z.id !== b.dataset.del); toast('Borrado'); vistaCatalogo(g, filtro); }); });
+}
+
+// ───────── documentos ─────────
+function mostrarPdf(r) {
+  const bytes = Uint8Array.from(atob(r.b64), c => c.charCodeAt(0)), url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+  const caja = document.createElement('div'); caja.style.cssText = 'position:fixed;inset:0;background:rgba(11,61,98,.75);z-index:25;display:flex;align-items:center;justify-content:center;padding:16px';
+  caja.innerHTML = '<div class="card" style="width:100%;max-width:380px"><h3>PDF listo</h3><p class="sub">' + h(r.nombre) + ' · ' + r.paginas + ' páginas</p><a class="btn verde" style="text-align:center;text-decoration:none" href="' + url + '" download="' + h(r.nombre) + '" target="_blank">Descargar / abrir PDF</a><button class="btn sec">Cerrar</button></div>';
+  caja.querySelector('button').onclick = () => { URL.revokeObjectURL(url); caja.remove(); };
+  document.body.appendChild(caja);
+}
+async function vistaDocumentos() {
+  pintar('Documentos', '<p class="sub">Cargando…</p>');
+  let d; try { d = await llamar('infDocumentos'); } catch (x) { return toast(x.message, true); }
+  if (S.vista !== 'documentos') return;
+  pintar('Documentos', d.map(x => '<div class="card"><h3>' + h(x.codigo) + '</h3><div class="sub">' + h(x.cliente + ' · ' + x.titulo) + '</div><div class="sub">' + h(String(x.emitidoEn).slice(0, 10) + ' · ' + x.emitidoPor + ' · ' + x.paginas + ' págs.') + '</div>' + chip(x.estado) + '<div class="botones"><button class="btn tec" data-bajar="' + x.docId + '">Descargar</button>' + (S.yo.permisos.aprobacion && x.estado !== 'ANULADO' ? '<button class="btn sec" data-anular="' + x.docId + '">Anular</button>' : '') + '</div></div>').join('') || '<div class="card sub">Aún no se han generado documentos.</div>');
+  document.querySelectorAll('[data-bajar]').forEach(b => b.onclick = () => accion(b, async () => { const r = await llamar('infDocumentoDescargar', { docId: b.dataset.bajar }); const x = d.find(q => q.docId === b.dataset.bajar); mostrarPdf({ b64: r.b64, nombre: r.nombre, paginas: x.paginas }); }));
+  document.querySelectorAll('[data-anular]').forEach(b => b.onclick = () => { const m = prompt('Motivo de la anulación:'); if (m) accion(b, async () => { await llamar('infDocumentoAnular', { docId: b.dataset.anular, motivo: m }); toast('Documento anulado'); vistaDocumentos(); }); });
+}
+
+// ───────── arranque ─────────
+// NODIA Campo vive en este mismo sitio (nodia.com.co): si ya entró allá, su sesión sirve aquí y no se pide usuario ni clave.
+const tokenCampo = () => { try { const s = JSON.parse(leer('campo_sesion') || 'null'); return (s && s.token) || ''; } catch (e) { return ''; } };
+// Desde NODIA web se llega con ?t=<código de un solo uso>; se quita de la dirección en cuanto se lee.
+function codigoDeLaDireccion() {
+  try { const t = new URLSearchParams(location.search).get('t') || ''; if (t) history.replaceState(null, '', location.pathname); return /^[0-9a-f]{64}$/.test(t) ? t : ''; } catch (e) { return ''; }
+}
+async function arrancar() {
+  pintar('', '<p class="sub" style="text-align:center;margin-top:40px">Abriendo…</p>');
+  const codigo = window.INF_TICKET || codigoDeLaDireccion(); window.INF_TICKET = '';
+  if (codigo) {
+    try {
+      const r = await llamar('infCanjear', { ticket: codigo });
+      if (!r.exito) throw new Error(r.mensaje);
+      S.token = r.token; guardar('inf_token', r.token); return await iniciar(r.yo);
+    } catch (e) { S.token = ''; guardar('inf_token', null); toast(e.message, true); }   // si falla, se sigue con lo guardado o con el ingreso normal
+  }
+  S.sondeo = true;   // probando sesiones guardadas: un 401 no debe sacar a la persona
+  const candidatas = [leer('inf_token') || '', tokenCampo()].filter((x, i, a) => x && a.indexOf(x) === i);
+  for (const tk of candidatas) {
+    S.token = tk;
+    try { await iniciar(); S.sondeo = false; guardar('inf_token', tk); return; } catch (e) { /* se prueba la otra */ }
+  }
+  S.sondeo = false; S.token = ''; guardar('inf_token', null); vistaIngreso();
+}
+arrancar();
+</script>
+</body>
+</html>
