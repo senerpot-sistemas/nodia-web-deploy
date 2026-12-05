@@ -133,8 +133,7 @@ async function accion(boton, fn) {          // evita dobles envíos y muestra lo
 }
 function pintar(titulo, html, atras) {
   const conNav = !!S.yo;
-  $('app').innerHTML = (conNav ? '<header>' + (atras ? '<button id="atras">‹ Atrás</button>' : '') + '<h1>' + h(titulo) + '</h1>' + (atras ? '' : '<button id="salir">Salir</button>') + '</header>' +
-    (S.yo.muestra ? '<div class="aviso">Entorno de PRUEBA · datos ficticios · todos los PDF salen como MUESTRA</div>' : '') : '') + '<main>' + html + '</main>' +
+  $('app').innerHTML = (conNav ? '<header>' + (atras ? '<button id="atras">‹ Atrás</button>' : '') + '<h1>' + h(titulo) + '</h1>' + (atras ? '' : '<button id="salir">Salir</button>') + '</header>' : '') + '<main>' + html + '</main>' +
     (conNav ? '<nav>' + [['equipos', '⚡', 'Equipos'], ['pruebas', '🧪', 'Pruebas'], ['informes', '📝', 'Informes'], ['documentos', '📄', 'Documentos']].map(n => '<button data-v="' + n[0] + '" class="' + (S.vista === n[0] ? 'on' : '') + '"><b>' + n[1] + '</b>' + n[2] + '</button>').join('') + '</nav>' : '');
   if (atras) $('atras').onclick = atras;
   if ($('salir')) $('salir').onclick = async () => { if (S.token !== tokenCampo()) llamar('infSalir').catch(() => {}); cerrarSesion(); };   // si la sesión es la de Campo, no se cierra en el servidor (sacaría a Campo también)
