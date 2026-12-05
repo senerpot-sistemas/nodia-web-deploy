@@ -98,7 +98,7 @@ const CON_TODAS_LAS_PRUEBAS = ['Transformador', 'Transformador de medida (TC / T
 
 // ───────── comunicación ─────────
 const SOLO_LECTURA = ['infYo', 'infProyectos', 'infEquipos', 'infPruebas', 'infPrueba', 'infCalcular', 'infPlantillas', 'infCatalogo', 'infInformes', 'infInforme', 'infFotoVer', 'infBandeja', 'infDocumentos', 'infDocumentoDescargar', 'infVistaPrevia'];
-function llamar(action, params) {
+function pedir(action, params) {
   return new Promise((ok, mal) => {
     S.ocupado++; $('cargando').style.display = 'block';
     const fin = () => { if (--S.ocupado <= 0) { S.ocupado = 0; $('cargando').style.display = 'none'; } };
@@ -124,6 +124,22 @@ function llamar(action, params) {
     enviar();
   });
 }
+// Memoria de lo ya cargado: al ir «siguiente» y volver, las listas y fichas que ya llegaron no se piden otra vez (2 minutos).
+// Cualquier cosa que guarde, borre o emita la vacía, para no mostrar datos viejos. La bandeja de fotos y los PDF siempre van al servidor.
+const CON_MEMORIA = ['infEquipos', 'infPruebas', 'infInformes', 'infDocumentos', 'infPlantillas', 'infInforme', 'infPrueba', 'infProyectos'], MEMORIA_SEG = 120, memoria = new Map();
+const copiar = x => (x === undefined ? x : JSON.parse(JSON.stringify(x)));
+function llamar(action, params) {
+  if (CON_MEMORIA.includes(action)) {
+    const clave = action + '|' + JSON.stringify(params || {}), m = memoria.get(clave);
+    if (m && Date.now() - m.t < MEMORIA_SEG * 1000) return m.p.then(copiar);
+    const p = pedir(action, params); memoria.set(clave, { t: Date.now(), p });
+    p.catch(() => { if (memoria.get(clave) && memoria.get(clave).p === p) memoria.delete(clave); });
+    return p.then(copiar);
+  }
+  if (SOLO_LECTURA.includes(action)) return pedir(action, params);
+  memoria.clear();                                         // escritura: lo guardado puede cambiar cualquier lista
+  return pedir(action, params).then(r => { memoria.clear(); return r; }, e => { memoria.clear(); throw e; });
+}
 let tToast;
 function toast(m, mal) { const t = $('toast'); t.textContent = m; t.className = mal ? 'mal' : ''; t.style.display = 'block'; clearTimeout(tToast); tToast = setTimeout(() => t.style.display = 'none', mal ? 6000 : 3000); }
 async function accion(boton, fn) {          // evita dobles envíos y muestra los errores
@@ -147,7 +163,7 @@ const numero = (id, rotulo, valor) => campo(id, rotulo, valor, 'inputmode="decim
 const val = id => ($(id) ? $(id).value.trim() : '');
 
 // ───────── ingreso ─────────
-function cerrarSesion() { S.token = ''; S.yo = null; guardar('inf_token', null); vistaIngreso(); }
+function cerrarSesion() { memoria.clear(); S.token = ''; S.yo = null; guardar('inf_token', null); vistaIngreso(); }
 function vistaIngreso() {
   pintar('', '<div class="login"><div class="marca">NODIA<span>.</span></div><p class="sub" style="text-align:center">Protocolos e informes</p><div class="card">' +
     campo('u', 'Usuario', '', 'autocomplete="username" autocapitalize="none"') + campo('p', 'Contraseña', '', 'type="password" autocomplete="current-password"') + '<div id="err"></div><button class="btn" id="entrar">Ingresar</button></div></div>');
