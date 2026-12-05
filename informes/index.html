@@ -157,6 +157,13 @@ function pintar(titulo, html, atras) {
   document.querySelectorAll('nav button').forEach(b => b.onclick = () => ir(b.dataset.v));
   window.scrollTo(0, 0);
 }
+// Si una carga falla, la pantalla no se queda en «Cargando…»: muestra el motivo y un botón para reintentar.
+function fallo(e, reintentar) {
+  toast(e.message, true);
+  const m = document.querySelector('main'); if (!m) return;
+  m.innerHTML = '<div class="card"><div class="error">' + h(e.message) + '</div><button class="btn verde" id="reint" style="margin-top:10px">Reintentar</button></div>';
+  $('reint').onclick = reintentar;
+}
 function ir(v) { S.vista = v; S.volverInforme = ''; ({ equipos: vistaEquipos, pruebas: vistaPruebas, informes: vistaInformes, documentos: vistaDocumentos })[v](); }
 function chip(v) { const c = /RECHAZ|DEVUELTA|ANULAD|Contaminado|REGENERACI|MALO/i.test(v) ? 'mal' : /OBSERV|TERMOVAC|BORRADOR|MUESTRA/i.test(v) ? 'obs' : /APROB|CERTIFIC|EMITIDO|No contaminado/i.test(v) ? 'ok' : ''; return '<span class="chip ' + c + '">' + h(v) + '</span>'; }
 const campo = (id, rotulo, valor, extra) => '<div><label for="' + id + '">' + rotulo + '</label><input id="' + id + '" value="' + h(valor) + '" ' + (extra || '') + '></div>';
@@ -203,7 +210,7 @@ const opciones = (lista, elegido) => lista.map(o => '<option value="' + h(o[0]) 
 // ───────── equipos ─────────
 async function vistaEquipos() {
   pintar('Equipos', '<p class="sub">Cargando…</p>');
-  try { S.equipos = await llamar('infEquipos'); } catch (e) { return toast(e.message, true); }
+  try { S.equipos = await llamar('infEquipos'); } catch (e) { return fallo(e, vistaEquipos); }
   if (S.vista !== 'equipos') return;
   pintar('Equipos', '<button class="btn verde" id="nuevo" style="margin:0 0 12px">+ Nuevo equipo</button>' + (S.equipos.length ? '<input id="buscar" placeholder="Buscar por cliente, equipo o serie" style="margin-bottom:10px"><div id="lista"></div>' : '<div class="card sub">Aún no hay equipos. Cree el primero para registrar pruebas.</div>'));
   $('nuevo').onclick = () => vistaEquipoForm({});
@@ -261,7 +268,7 @@ async function vistaEquipo(id) {
   const e = S.equipos.find(x => x.id === id); if (!e) return vistaEquipos();
   const volver = () => S.volverInforme ? vistaInforme(S.volverInforme) : ir('equipos');
   pintar(e.tag, '<p class="sub">Cargando pruebas…</p>', volver);
-  let pr; try { [pr] = await Promise.all([llamar('infPruebas', { idEquipo: id }), catalogo()]); } catch (x) { return toast(x.message, true); }
+  let pr; try { [pr] = await Promise.all([llamar('infPruebas', { idEquipo: id }), catalogo()]); } catch (x) { return fallo(x, () => vistaEquipo(id)); }
   const pruebasPosibles = CON_TODAS_LAS_PRUEBAS.includes(claseDe(e)) ? Object.keys(TIPOS) : ['aislamiento'];
   const cert = pr.filter(p => p.estado === 'CERTIFICADA');
   pintar(e.tag, (S.volverInforme ? '<button class="btn sec" id="al_informe" style="margin:0 0 12px">‹ Volver al informe</button>' : '') + '<div class="card"><h3>' + h(e.cliente) + '</h3><div class="sub">' + h([claseDe(e), e.sitio, e.marca, e.serie].filter(Boolean).join(' · ')) + '</div><div class="sub">' + h([e.potenciaKVA ? e.potenciaKVA + ' kVA' : '', e.tensionAT ? e.tensionAT + ' / ' + e.tensionBT + ' V' : '', e.grupo].filter(Boolean).join(' · ')) + '</div><button class="mini" id="editar" style="margin-top:8px">Editar equipo</button></div>' +
@@ -338,7 +345,7 @@ function vistaPruebaForm(e, tipo, p) {
 }
 async function vistaPrueba(id, volver) {
   pintar('Prueba', '<p class="sub">Cargando…</p>', volver);
-  let p; try { p = await llamar('infPrueba', { id }); await catalogo(); if (!S.equipos.length) S.equipos = await llamar('infEquipos'); } catch (x) { return toast(x.message, true); }
+  let p; try { p = await llamar('infPrueba', { id }); await catalogo(); if (!S.equipos.length) S.equipos = await llamar('infEquipos'); } catch (x) { return fallo(x, () => vistaPrueba(id, volver)); }
   const e = S.equipos.find(x => x.id === p.idEquipo) || { tag: '', cliente: '', taps: [] };
   const puedeEditar = p.estado !== 'CERTIFICADA' && (p.creadoPor === S.yo.usuario || S.yo.permisos.aprobacion);
   pintar(TIPOS[p.tipo], '<div class="card"><h3>' + h(e.tag) + '</h3><div class="sub">' + h(e.cliente) + '</div><div style="margin-top:6px">' + chip(p.estado) + '</div><div class="sub">Fecha ' + h(p.fechaPrueba) + ' · Realizó ' + h(p.ejecutor) + '</div>' + (p.instrumento ? '<div class="sub">Instrumento: ' + h(p.instrumento) + '</div>' : '') + (p.motivo ? '<div class="error">Devuelta: ' + h(p.motivo) + '</div>' : '') + (p.revisadoPor ? '<div class="sub">Revisó: ' + h(p.revisadoPor) + '</div>' : '') + '</div>' + resumenResultado(p.tipo, p.resultado) + '<div id="err"></div>' +
@@ -352,7 +359,7 @@ async function vistaPrueba(id, volver) {
 }
 async function vistaPruebas() {
   pintar('Pruebas', '<p class="sub">Cargando…</p>');
-  let pr; try { [pr, S.equipos] = await Promise.all([llamar('infPruebas', {}), llamar('infEquipos')]); } catch (x) { return toast(x.message, true); }
+  let pr; try { [pr, S.equipos] = await Promise.all([llamar('infPruebas', {}), llamar('infEquipos')]); } catch (x) { return fallo(x, vistaPruebas); }
   if (S.vista !== 'pruebas') return;
   pintar('Pruebas', '<select id="filtro" style="margin-bottom:10px"><option value="">Todas</option><option value="BORRADOR">Por revisar (borrador)</option><option value="DEVUELTA">Devueltas</option><option value="CERTIFICADA">Certificadas</option></select><div id="lista"></div>');
   const lista = () => { const f = val('filtro'); $('lista').innerHTML = pr.filter(p => !f || p.estado === f).map(p => { const e = S.equipos.find(x => x.id === p.idEquipo) || {}; return '<div class="card click" data-id="' + p.id + '"><h3>' + TIPOS[p.tipo] + '</h3><div class="sub">' + h((e.tag || '') + ' · ' + (e.cliente || '')) + '</div><div class="sub">' + h(p.fechaPrueba + ' · ' + p.ejecutor) + '</div>' + chip(p.estado) + ' ' + chip(p.veredicto) + '</div>'; }).join('') || '<div class="card sub">No hay pruebas. Se registran desde un equipo.</div>';
@@ -363,7 +370,7 @@ async function vistaPruebas() {
 // ───────── informes ─────────
 async function vistaInformes() {
   pintar('Informes', '<p class="sub">Cargando…</p>');
-  let inf; try { [inf, S.plantillas] = await Promise.all([llamar('infInformes'), llamar('infPlantillas')]); } catch (x) { return toast(x.message, true); }
+  let inf; try { [inf, S.plantillas] = await Promise.all([llamar('infInformes'), llamar('infPlantillas')]); } catch (x) { return fallo(x, vistaInformes); }
   if (S.vista !== 'informes') return;
   pintar('Informes', '<button class="btn verde" id="nuevo" style="margin:0 0 8px">+ Nuevo informe</button>' + '<button class="btn sec" id="cata" style="margin:0 0 8px">Catálogo de campo</button>' + (S.yo.permisos.plantillas ? '<button class="btn sec" id="plant" style="margin:0 0 12px">Plantillas por sector</button>' : '') +
     (inf.map(i => '<div class="card click" data-id="' + i.id + '"><h3>' + h(i.titulo) + '</h3><div class="sub">' + h(i.cliente + (i.sitio ? ' · ' + i.sitio : '')) + '</div>' + chip(i.estado) + '</div>').join('') || '<div class="card sub">Aún no hay informes.</div>'));
@@ -388,7 +395,7 @@ const thumbs = {};
 async function vistaInforme(id) {
   pintar('Informe', '<p class="sub">Cargando…</p>', () => ir('informes'));
   S.vista = 'informes'; S.volverInforme = '';
-  let x, todas; try { [x, todas] = await Promise.all([llamar('infInforme', { id }), llamar('infPruebas', {}), catalogo()]); S.equipos = await llamar('infEquipos'); } catch (e) { return toast(e.message, true); }
+  let x, todas; try { [x, todas, , S.equipos] = await Promise.all([llamar('infInforme', { id }), llamar('infPruebas', {}), catalogo(), llamar('infEquipos')]); } catch (e) { return fallo(e, () => vistaInforme(id)); }
   const cert = todas.filter(c => c.estado === 'CERTIFICADA');
   // la lista llega de la más reciente a la más antigua: se propone la última prueba de cada tipo
   const ultimas = idEq => { const v = {}; todas.filter(c => c.idEquipo === idEq).forEach(c => { if (!v[c.tipo]) v[c.tipo] = c.id; }); return Object.values(v); };
@@ -605,7 +612,7 @@ function vistaPlantilla(p) {
 // ───────── catálogo de campo (administrar) ─────────
 async function vistaCatalogo(g = 'HALLAZGO', filtro = '*', editado) {
   pintar('Catálogo de campo', '<p class="sub">Cargando…</p>', () => ir('informes'));
-  try { await catalogo(!editado); } catch (x) { return toast(x.message, true); }
+  try { await catalogo(!editado); } catch (x) { return fallo(x, () => vistaCatalogo(g, filtro, editado)); }
   const conClase = g !== 'CLASE', items = delGrupo(g).filter(z => !conClase || filtro === '*' || z.clase === filtro), deClase = [['', 'General']].concat(clases().map(z => [z, z]));
   const rotulo = { HALLAZGO: 'Hallazgo', ACTIVIDAD: 'Actividad', HERRAMIENTA: 'Equipo o herramienta', CONCLUSION: 'Conclusión', CLASE: 'Nombre de la clase', PUNTO: 'Punto de medición', PLACA: 'Nombre del dato', MEDICION: 'Nombre de la medición' }[g];
   pintar('Catálogo de campo', '<div class="card"><label>Qué quiere ver</label><select id="cg">' + opciones(Object.entries(GRUPOS), g) + '</select>' + (conClase ? '<label>Clase de equipo</label><select id="cf">' + opciones([['*', 'Todas']].concat(deClase), filtro) + '</select>' : '') + '</div>' +
@@ -630,7 +637,7 @@ function mostrarPdf(r) {
 }
 async function vistaDocumentos() {
   pintar('Documentos', '<p class="sub">Cargando…</p>');
-  let d; try { d = await llamar('infDocumentos'); } catch (x) { return toast(x.message, true); }
+  let d; try { d = await llamar('infDocumentos'); } catch (x) { return fallo(x, vistaDocumentos); }
   if (S.vista !== 'documentos') return;
   pintar('Documentos', d.map(x => '<div class="card"><h3>' + h(x.codigo) + '</h3><div class="sub">' + h(x.cliente + ' · ' + x.titulo) + '</div><div class="sub">' + h(String(x.emitidoEn).slice(0, 10) + ' · ' + x.emitidoPor + ' · ' + x.paginas + ' págs.') + '</div>' + chip(x.estado) + '<div class="botones"><button class="btn tec" data-bajar="' + x.docId + '">Descargar</button>' + (S.yo.permisos.aprobacion && x.estado !== 'ANULADO' ? '<button class="btn sec" data-anular="' + x.docId + '">Anular</button>' : '') + '</div></div>').join('') || '<div class="card sub">Aún no se han generado documentos.</div>');
   document.querySelectorAll('[data-bajar]').forEach(b => b.onclick = () => accion(b, async () => { const r = await llamar('infDocumentoDescargar', { docId: b.dataset.bajar }); const x = d.find(q => q.docId === b.dataset.bajar); mostrarPdf({ b64: r.b64, nombre: r.nombre, paginas: x.paginas }); }));
