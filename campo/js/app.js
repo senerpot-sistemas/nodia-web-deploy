@@ -931,18 +931,13 @@ document.addEventListener('click', async (ev) => {
     }
     case 'fotos-todas': if (enAppNativa()) window.NodiaNativo.abrirTodas(); break;
     case 'informes': {
+      // Informes vive en el mismo sitio (nodia.com.co/informes): comparte la sesión de Campo, así que entra sin pedir usuario ni clave.
       if (abriendoInformes) break;
       abriendoInformes = true; setTimeout(() => { abriendoInformes = false; }, 6000);
-      aviso('Abriendo Informes… puede tardar unos segundos.');
-      // Entra a Informes sin pedir la clave: el servidor da un código de un solo uso (90 s) y Informes lo cambia por su sesión.
-      // Si no hay red o falla, se abre igual y Informes pide el ingreso normal.
-      const nativo = enAppNativa() && typeof window.NodiaNativo.abrirInformes === 'function';
-      const w = nativo ? null : window.open('about:blank', '_blank');
-      let ticket = '';
-      try { const r = await API.nodia('campoEnlaceInforme', {}); if (r && /^[0-9a-f]{64}$/.test(r.ticket || '')) ticket = r.ticket; } catch (e) { /* ingreso normal */ }
-      if (nativo) { try { window.NodiaNativo.abrirInformes(ticket); } catch (e) { window.NodiaNativo.abrirInformes(); } }
-      else if (w) { try { w.opener = null; } catch (e) { /* sin acceso */ } w.location.href = CONFIG.informesUrl + (ticket ? '&t=' + ticket : ''); }
-      else aviso('El navegador bloqueó la ventana de Informes. Permita las ventanas emergentes.', 'alerta');
+      aviso('Abriendo Informes…');
+      try { if (CONFIG.informesApi) fetch(CONFIG.informesApi, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'infPing' }) }).catch(() => {}); } catch (e) { /* solo despierta el servidor */ }
+      if (enAppNativa() && typeof window.NodiaNativo.abrirInformes === 'function') { try { window.NodiaNativo.abrirInformes(''); } catch (e) { window.NodiaNativo.abrirInformes(); } }
+      else window.open(CONFIG.informesUrl, '_blank', 'noopener');
       break;
     }
     case 'salir-directo': claveReciente = ''; try { await API.nodia('logout', {}); } catch (e) { /* se cierra igual en el teléfono */ } cerrarSesionLocal(); break;
