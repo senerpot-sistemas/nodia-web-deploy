@@ -42,6 +42,7 @@ const conAprobacion = () => !!E.parametros.requiereAprobacion;
 
 const esAdmin = () => !!Sesion.datos && Sesion.datos.rol === 'ADMINISTRADOR';
 // NODIA Informes es solo para Administración e Ingeniería (decisión de Gerson, 2026-12-04); el servidor lo exige igual.
+let abriendoInformes = false;   // evita pedir dos códigos si se toca dos veces mientras abre
 const puedeInformes = () => !!Sesion.datos && (Sesion.datos.rol === 'ADMINISTRADOR' || Sesion.datos.rol === 'INGENIERIA');
 const categoria = (codigo) => E.categorias.find((c) => c.codigo === codigo) || { codigo, nombre: codigo, icono: '📦', pidePersona: false, activo: true };
 const proyecto = (id) => E.proyectos.find((p) => p.idProyecto === id) || E.adminProyectos.find((p) => p.idProyecto === id);
@@ -930,6 +931,9 @@ document.addEventListener('click', async (ev) => {
     }
     case 'fotos-todas': if (enAppNativa()) window.NodiaNativo.abrirTodas(); break;
     case 'informes': {
+      if (abriendoInformes) break;
+      abriendoInformes = true; setTimeout(() => { abriendoInformes = false; }, 6000);
+      aviso('Abriendo Informes… puede tardar unos segundos.');
       // Entra a Informes sin pedir la clave: el servidor da un código de un solo uso (90 s) y Informes lo cambia por su sesión.
       // Si no hay red o falla, se abre igual y Informes pide el ingreso normal.
       const nativo = enAppNativa() && typeof window.NodiaNativo.abrirInformes === 'function';
